@@ -1,0 +1,1262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{array}
+\usepackage{longtable}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Pl}{\operatorname{Pl}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Comp}{\operatorname{Comp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ML}{\mathcal{M}}
+\newcommand{\AAA}{\mathcal{A}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\HHil}{\mathcal{H}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\xis}{\xi}
+\newcommand{\dec}{\mathrm{dec}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\Lam}{\mathrm{Lam}}
+\newcommand{\App}{\mathrm{App}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\indef}{\mathrm{indef}}
+\newcommand{\trce}{\mathrm{trace}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\dft}{\mathrm{defect}}
+
+% One counter for every numbered statement, so that no two printed labels carry
+% the same number and the numbering other papers cite is kept.
+\makeatletter
+\let\c@definition\c@tcb@cnt@theorem
+\let\c@remark\c@tcb@cnt@theorem
+\theoremstyle{esmath-tier3}
+\newaliascnt{principle}{tcb@cnt@theorem}
+\newtheorem{principle}[principle]{Principle}
+\aliascntresetthe{principle}
+\makeatother
+\crefname{principle}{principle}{principles}
+\Crefname{principle}{Principle}{Principles}
+
+\hypersetup{
+  pdftitle={The Mock Ending Completed: An orchestration of the Decorated Shadow Obstruction Theorem},
+  pdfauthor={John Zachary Fitch}}
+
+\begin{document}
+
+\begin{center}
+\estitle{The Mock Ending Completed}\\[4pt]
+\essubtitle{An orchestration of the Decorated Shadow Obstruction Theorem}\\[10pt]
+{\eshead\normalsize John Zachary Fitch}\\[3pt]
+{\footnotesize Independent Researcher \,\textperiodcentered\, \texttt{zack@internetuniverse.org} \,\textperiodcentered\, ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
+{\eshead\footnotesize May 2026, revised December 2026}
+\end{center}
+
+\esrule
+\begin{center}
+\itshape
+\small
+The play had a holomorphic part and called itself an ending.\\
+That was a mock ending. It needed completion.\\
+This document is the completion.\\
+The play, of course, does not end.
+\end{center}
+
+\esrule
+
+\tableofcontents
+
+\esrule
+
+\section*{Prelude: The Mock Ending}
+
+The previous part of this work closed with a play. It had a board, a figure, the sea and a shadow. The figure walked toward the sea, the shadow stayed behind, and there were more and more boards. The play had the form of an ending, but a part of it was missing. You do not need the play to read this paper.
+
+Here is a small example from mathematics. The function $F(x)=x$ on the real line does not have period~$1$. If you move by an integer~$n$, it changes by $F(x+n)-F(x)=n$. This failure is the same at every~$x$. Can you repair $F$ by adding a constant~$c$? No, because $x+c$ also changes by~$n$. Now allow the staircase $\lfloor x\rfloor$ as well, the largest integer that is at most~$x$. It changes by~$n$ too, so $x-\lfloor x\rfloor$ has period~$1$. We say that $F$ cannot be \emph{completed} with the constants alone, and that it can be completed with the constants and the staircase.
+
+Modular forms have the modular group in place of the integers. The best known example is the Eisenstein series $E_{2}(\tau)=1-24\sum_{n\geq1}\sigma(n)q^{n}$, where $q=e^{2\pi i\tau}$ and $\sigma(n)$ is the sum of the divisors of~$n$. It looks like a modular form of weight~$2$, but
+\[
+\tau^{-2}E_{2}(-1/\tau) \;=\; E_{2}(\tau)+\frac{6}{\pi i\tau}.
+\]
+With $y=\operatorname{Im}\tau$, the function $E_{2}(\tau)-3/(\pi y)$ does transform like a modular form of weight~$2$. The added term is not holomorphic. A \emph{mock} object follows this pattern. It is a holomorphic function that is not invariant under its natural symmetry, and an obstruction class measures the failure. The class can be repaired, but only by adding the right non-holomorphic companion. (\Cref{thm:G}(iii) gives the exact conditions, and the text after it says why $E_{2}$ is not covered.)
+
+This paper supplies the companion. The symmetries form a group~$G$, and the functions that we may add form a space~$\ML$, the \emph{coefficient module}. The failure of $F$ to be invariant gives a class in the cohomology group $H^{1}(G,\ML)$. A completion exists exactly when this class vanishes (\cref{thm:C}). Then there can be several, and any two of them differ by an element of $H^{0}(G,\ML)$, that is, by an invariant function in~$\ML$ (\cref{thm:D}).
+
+For each step we say whether it is formal, an analytic theorem taken from the literature, or conditional. The paper closes with what the first example already shows: completion is relative to the chosen coefficient module, and a class that does not vanish in one module may vanish in a larger one.
+
+\esrule
+
+\part{The Master Identity}
+\label{part:master}
+
+\section*{The formulas in one place}
+
+The central formula is the shadow identity. Everything else in the paper produces it, classifies its solutions, or uses it in a special case.
+
+\subsection*{The shadow identity}
+
+A \emph{harmonic Maass form} of weight~$k$ transforms like a modular form of weight~$k$, but it does not have to be holomorphic. It only has to satisfy the Laplace equation of weight~$k$ and a growth condition at the cusps. Let $\widehat{F}\in\mathcal{H}^{\mathrm{HM}}_{k}$ be such a form. The Bruinier--Funke shadow operator is
+\begin{equation}
+\xis_{k} \;=\; 2 i y^{k}\,\overline{\dfrac{\partial}{\partial\bar{\tau}}}.
+\end{equation}
+It measures how far $\widehat{F}$ is from being holomorphic. The identity from which this paper starts is
+\begin{equation}
+\boxed{\;\xis_{k}\,\widehat{F} \;=\; -\,g,\;}
+\end{equation}
+where $g\in M_{2-k}^{!}$ is the \emph{shadow}: a holomorphic or weakly holomorphic modular form of dual weight $2-k$. (Weakly holomorphic means that poles at the cusps are allowed.) The pair $(\widehat{F},g)$ is called the harmonic Maass datum. The holomorphic part of $\widehat{F}$ is the broken object~$F$, and the non-holomorphic part is the Eichler integral of~$g$.
+
+For example, let $k=2$ and $\widehat{F}=E_{2}-3/(\pi y)$. Since $\partial(1/y)/\partial\bar{\tau}=-i/(2y^{2})$, we get $\xis_{2}\widehat{F}=3/\pi$. So the shadow is the constant $g=-3/\pi$, a modular form of weight~$0$.
+
+\subsection*{The completion}
+
+So $\widehat{F}$ has two parts:
+\begin{equation}
+\boxed{\;\widehat{F}(\tau) \;=\; F(\tau) \,+\, g^{*}(\tau),\;}
+\end{equation}
+in which $F$ is the holomorphic mock object and $g^{*}$ is its non-holomorphic completion. The completion is given explicitly as the Eichler integral
+\begin{equation}
+\boxed{\;
+g^{*}(\tau) \;=\; (2i)^{k-1}\!\int_{-\bar{\tau}}^{i\infty}\!\frac{\overline{g(-\bar{w})}}{(w+\tau)^{k}}\,dw.
+\;}
+\end{equation}
+We take the principal branch of $(2i)^{k-1}$, and with this constant $\xis_{k}g^{*}=-g$. For $E_{2}$, with $k=2$ and $g=-3/\pi$, the integral gives $g^{*}=-3/(\pi y)$, the term that we added above.
+
+The integral does not converge for every~$g$. It converges if $g$ is a cusp form, or if $k>1$ and $g$ is holomorphic at the cusps, and we assume one of the two wherever $g^{*}$ occurs. To see the convergence, take the path $w=-\bar\tau+is$, where $|w+\tau|=2y+s$. As $s\to\infty$ the form $g(-\bar w)$ decays exponentially in the first case and stays bounded in the second.
+
+The Eichler kernel $(w+\tau)^{-k}$ is the integral kernel that converts the shadow $g$ into the function that is added, the trivializing cochain $A_{\fD}=g^{*}$ of \cref{thm:C} (face $\delta=\tfrac{1}{2}$).
+
+\subsection*{The cocycle and the class}
+
+The same completion can be described with cohomology. Let $G$ act on the right on a space $\mathcal{F}$ of functions. For modular forms of weight~$k$ this is the slash action $(F|_{\gamma})(\tau)=(c\tau+d)^{-k}F(\gamma\tau)$, where $\gamma\tau=(a\tau+b)/(c\tau+d)$, and $F$ transforms like a modular form exactly when $F|_{\gamma}=F$ for all~$\gamma$. The \emph{defect} $D_{\gamma}(F):=F|_{\gamma}-F$ is the change of $F$ under~$\gamma$. For $F(x)=x$ and the translation by~$n$ it is~$n$. For $E_{2}$ and $\tau\mapsto-1/\tau$ it is $6/(\pi i\tau)$. The changes under two elements combine to the change under their product:
+\begin{equation}
+\boxed{\;D_{\gamma\delta}(F) \;=\; D_{\gamma}(F)|_{\delta} \,+\, D_{\delta}(F).\;}
+\end{equation}
+This is the cocycle identity. A function of $\gamma$ that satisfies it is a $1$-cocycle, and $Z^{1}(G,\mathcal{F})$ is the set of them. So $D(F)\in Z^{1}(G,\mathcal{F})$.
+
+Now let $F_{\fD}$ be the broken object of a datum~$\fD$ (\cref{sec:datum}). The functions that we may add to it form the $G$-module $\ML_{\fD}^{G}$. The obstruction class is the class of $D(F_{\fD})$ in the cohomology of this module, where the defects of elements of the module count as zero:
+\begin{equation}
+\boxed{\;\Def(\fD) \;=\; [D(F_{\fD})]\;\in\;H^{1}\!\bigl(G,\,\ML_{\fD}^{G}\bigr),\;}
+\end{equation}
+and the criterion is
+\begin{equation}
+\boxed{\;F_{\fD}\text{ admits a completion in }\ML_{\fD}^{G}\;\iff\;\Def(\fD) \;=\; 0.\;}
+\end{equation}
+When this holds, the set $\Comp(\fD)$ of the functions that complete $F_{\fD}$ is a torsor over $H^{0}(G,\ML_{\fD}^{G})=(\ML_{\fD}^{G})^{G}$: from one of them you get all the others by adding invariant elements of the module.
+
+\subsection*{The Petersson weight and the spectral identification}
+
+The weight that we single out is $k_{P}=3/2$. Forms of half-integral weight live on the metaplectic cover $\mathrm{Mp}(2,\R)$, the double cover of $\mathrm{SL}(2,\R)$.
+
+On the imaginary axis of $\HH$ only the variable~$y$ is left. The \emph{recency operator} $L_{k}$ is the restriction of the weight-$k$ automorphic Laplacian to functions of~$y$, $L_{k}=-y^{2}\partial_{y}^{2}-ky\,\partial_{y}$. It is self-adjoint on $L^{2}(y^{k-2}dy)$. (In the application to memory $y$ says how recent something is.) Put $y=e^{t}$. The unitary map $U f(t)=e^{(k-1)t/2}f(e^{t})$ onto $L^{2}(dt)$ turns $L_{k}$ into a one-dimensional Schr\"odinger operator with a constant potential:
+\begin{equation}
+\boxed{\;U\,L_{k}\,U^{-1} \;=\; -\,\partial_{t}^{2} \,+\, V_{0}(k),\qquad V_{0}(k)\,=\,\frac{(k-1)^{2}}{4}.\;}
+\end{equation}
+The Roelcke--Bridge identity ties the potential to the spectral gap $\lambda_{0}^{\mathrm{Roelcke}}(k)$. This is the eigenvalue of the functions $y^{k/2}f(\tau)$, with $f$ holomorphic, under the normalized Laplacian $-y^{2}(\partial_{x}^{2}+\partial_{y}^{2})+iky\,\partial_{x}$ of weight~$k$:
+\begin{equation}
+\boxed{\;V_{0}(k) \,+\, \lambda_{0}^{\mathrm{Roelcke}}(k) \;=\; \frac{1}{4},\qquad\lambda_{0}^{\mathrm{Roelcke}}(k) \,=\, \frac{k(2-k)}{4}.\;}
+\end{equation}
+At $k_{P}=3/2$:
+\begin{equation}
+V_{0}\bigl(\tfrac{3}{2}\bigr) \;=\; \frac{1}{16},\qquad \lambda_{0}^{\mathrm{Roelcke}}\bigl(\tfrac{3}{2}\bigr) \;=\; \frac{3}{16},\qquad V_{0}+\lambda_{0} \;=\; \frac{1}{4}.
+\end{equation}
+
+\subsection*{The half-density Eichler kernel}
+
+We call the case in which everything depends on $y\in(0,\infty)$ alone the \emph{recency face}. The kernel that propagates it is the Eichler kernel $(y+y')^{-k}$ with the factor $(yy')^{1/2}$, the half-density normalization:
+\begin{equation}
+\boxed{\;
+\widetilde{K}_{k}(y,y') \;=\; (yy')^{1/2}\,(y+y')^{-k}.
+\;}
+\end{equation}
+Put $y=e^{t}$ and $y'=e^{s}$. Then $y+y'=2e^{(t+s)/2}\cosh\!\bigl(\tfrac{t-s}{2}\bigr)$. So the kernel becomes the sech kernel, which depends only on $t-s$, times a positive multiplier that is a function of $t$ times a function of~$s$:
+\begin{equation}
+\boxed{\;
+\widetilde{K}_{k}(e^{t},e^{s}) \;=\; 2^{-k}\,e^{(1-k)(t+s)/2}\!\left(\cosh\frac{t-s}{2}\right)^{\!-k}.
+\;}
+\end{equation}
+This is why total positivity governs the recency spectrum (\cref{cor:TP}). The sech kernel is a strictly $\mathrm{PF}_{\infty}$ translation kernel: all determinants of its values at ordered points are positive (\cref{part:TP}). The multiplier is separable and positive, so it preserves strict total positivity.
+
+\subsection*{The dilation spectral density}
+
+The dilations $y\mapsto e^{t}y$ form the subgroup $A$ of $\mathrm{SL}(2,\R)$. The spectral density of a vector says how much of each dilation frequency it contains. For the lowest-weight vector of the weight-$k$ discrete series this density is, up to a constant factor, the Fourier transform of the sech kernel (a Mellin transform on~$A$):
+\begin{equation}
+\boxed{\;
+\widehat{\varphi_{k}}(\xis) \;=\; \frac{|\Gamma(k/2+i\xis)|^{2}}{\Gamma(k)},\qquad \varphi_{k}(t)=\bigl(2\cosh(t/2)\bigr)^{-k}.
+\;}
+\end{equation}
+Here $\xis$ is a frequency, and not the shadow operator~$\xis_{k}$. At $k_{P}=3/2$:
+\begin{equation}
+\widehat{\varphi_{3/2}}(\xis) \;=\; \frac{|\Gamma(3/4+i\xis)|^{2}}{\Gamma(3/2)},\qquad \widehat{\varphi_{3/2}}(0) \;=\; \frac{2\,\Gamma(3/4)^{2}}{\sqrt{\pi}} \;\approx\; 1.6944.
+\end{equation}
+This is not the Plancherel density of $\mathrm{SL}(2,\R)$, which grows with $\xis$. We take $\widehat{\varphi_{k}}$ as the natural sampling density for a discretization of the $A$-orbit (the ALiBi--Mellin specialization at the recency face).
+
+\subsection*{The architectural reading of the decomposition}
+
+In a transformer every position carries a vector, the residual stream, and in every layer an attention block and an MLP add to it. For a transformer at weight $k_{P}=3/2$, we read the residual stream at depth~$\ell$ as a sum
+\begin{equation}
+\boxed{\;
+h_{\ell} \;=\; f_{\ell} \,+\, g_{\ell}^{*},
+\;}
+\end{equation}
+where $f_{\ell}$ is the holomorphic part: the contribution of the MLP at layer~$\ell$, which acts on each position alone. The second term $g_{\ell}^{*}$ is the non-holomorphic part: the contribution of attention at layer~$\ell$, an Eichler integral across positions. The architecture supplies the two terms at every layer, by its split into MLP and attention. That one is holomorphic and the other an Eichler integral is our reading, not a derived fact.
+
+\subsection*{Where each formula lives}
+
+This list says where the paper treats each formula, or where the formula comes from.
+
+\begin{itemize}[leftmargin=2em]
+\item $\xis_{k}\widehat{F}=-g$: the harmonic Maass face ($\delta=\tfrac{1}{2}$), \cref{sec:realization}.
+\item $\widehat{F}=F+g^{*}$: Theorem~B and Theorem~C combined ($\delta=\tfrac{1}{2}$ realization), \cref{thm:B,thm:C}.
+\item $g^{*}=(2i)^{k-1}\int_{-\bar\tau}^{i\infty}\overline{g(-\bar w)}(w+\tau)^{-k}dw$: the Eichler integral, classical (Zwegers; Bruinier--Funke).
+\item $D_{\gamma\delta}=D_{\gamma}|_{\delta}+D_{\delta}$: \cref{lem:cocycle}.
+\item $[D(F_{\fD})]\in H^{1}(G,\ML_{\fD}^{G})$ and the criterion: \cref{thm:C}.
+\item $\Comp(\fD)$ as $H^{0}$-torsor: \cref{thm:D}.
+\item $UL_{k}U^{-1}=-\partial_{t}^{2}+V_{0}(k)$ and $V_{0}+\lambda_{0}=1/4$: \cref{part:master} (substitute $f(e^{t})=e^{-(k-1)t/2}v(t)$ in $L_{k}=-\partial_{t}^{2}-(k-1)\partial_{t}$).
+\item $\widetilde{K}_{k}(y,y')=(yy')^{1/2}(y+y')^{-k}$: \cref{part:master}; its translation part $\varphi_{k}(t-s)$ is the kernel of \cref{part:TP}.
+\item $\widehat{\varphi_{k}}(\xis)=|\Gamma(k/2+i\xis)|^{2}/\Gamma(k)$: the positivity argument in \cref{part:TP}.
+\item $h_{\ell}=f_{\ell}+g_{\ell}^{*}$: the architectural reading (Part XV / 01b of the broader paper set).
+\end{itemize}
+
+\esrule
+
+\part{The Datum}
+\label{part:datum}
+
+\section{Admissible broken-lattice data}
+\label{sec:datum}
+
+A datum is the input of the construction: a lattice with a quadratic form, some linear functions on it, and a label on each of them. For example, take the integers with $Q(\ell)=\ell^{2}$ and the sign of $\ell$ as coefficient. This gives the sum $\sum_{\ell\in\Z}\sgn(\ell)\,q^{\ell^{2}}e^{4\pi i\ell z}$. Without the signs it is a theta function and has the symmetry of one. The sign changes at $\ell=0$, and this breaks the symmetry. The linear function $L(\ell)=\ell$, which is zero there, is called a \emph{wall}, and the sum is the \emph{broken object}. The label on the wall, its \emph{decoration}, says which kind of analytic object completes the sum. Here it is $\sgn$.
+
+\begin{definition}[Decorated broken-lattice datum]
+\label{def:datum}
+An \emph{admissible decorated broken-lattice datum} is a tuple
+\begin{equation}
+\fD \;=\; \bigl(\Lambda,\,Q,\,V_{-};\,\{(L_{i},\delta_{i})\}_{i=1}^{m};\,\BB;\,N,\,q^{1/N};\,\fb\bigr),
+\end{equation}
+in which $(\Lambda, Q)$ is a rational lattice with bilinear form $B(x,y)=Q(x+y)-Q(x)-Q(y)$ and ambient real space $V=\Lambda\otimes_{\Z}\R$; $V_{-}\subseteq V$ is the negative or broken sector; each $(L_{i},\delta_{i})$ pairs a covector $L_{i}\in V^{*}$ with a decoration $\delta_{i}$ drawn from the alphabet
+\begin{equation}
+\Sigma_{\dec} \;=\; \{\Lam,\,\App,\,\tfrac{1}{2},\,\sgn,\,\indef,\,\trce,\,\rep,\,\dft\}\,\times\,\{\text{analytic parameters}\};
+\end{equation}
+$\BB$ is the coefficient/weight functional on $\Lambda$; $N\geq 1$ is a level satisfying $N\,L_{i}(\Lambda)\subseteq\Z$ for all $i$ (so $q^{L_{i}(\ell)}$ is well-defined for $\ell\in\Lambda$ after fixing $q^{1/N}=e^{2\pi i\tau/N}$, and on a coset $\Lambda+\mu$ after fixing $q^{L_{i}(\mu)}$ as well); and $\fb$ records the branch / contour / multiplier conventions, together with any auxiliary lattice extensions or fixed regularization $\mathcal{R}$ required for convergence or modularity.
+
+The \emph{broken object} associated to $\fD$ is
+\begin{equation}
+F_{\fD,\mu}(\tau,z) \;=\; \sum_{\ell\in\Lambda+\mu}\BB(\ell)\,q^{Q(\ell)}\,e^{2\pi i\,B(\ell,z)},
+\end{equation}
+defined on the chamber, regularized neighborhood, or auxiliary completion specified by~$\fb$.
+\end{definition}
+
+\begin{remark}[The decoration alphabet]
+A covector $L$ alone does not determine an analytic completion. The decoration does, because it gives the type of the wall. The same $L$ gives a Bessel--Voronoi summation with $\Lam$, a Mordell integral with $\App$, an Eichler integral with $\tfrac{1}{2}$, a quantum modular cocycle with $\sgn$, and a generalized error function with $\indef$. With $\trce$, $\rep$, or $\dft$ it gives a representation-weighted trace, a vector-valued character, or an inserted-observable defect. We call these types the \emph{faces}. The decoration records on which face the wall lives.
+\end{remark}
+
+\section{The decorated shadow tower}
+\label{sec:tower}
+
+The shadow tower records the walls and the linear relations between them. For example, take the plane with the three walls $L_{1}(x,y)=x$, $L_{2}(x,y)=y$ and $L_{3}(x,y)=x+y$. Since $L_{3}=L_{1}+L_{2}$, they span a space of dimension two.
+
+In general, let $E_{m}=K\langle e_{1},\ldots,e_{m}\rangle$ have one basis vector for each wall, with $K=\Q$ when wall and broken sector are rational and $K=\R$ otherwise. The \emph{wall-realization map} sends $e_{i}$ to the $i$-th wall, restricted to the broken sector:
+\begin{equation}
+\rho_{\fD}\colon E_{m}\longrightarrow V_{-}^{*},\qquad
+\rho_{\fD}(e_{i}) \;=\; L_{i}^{-} \;:=\; L_{i}|_{V_{-}}.
+\end{equation}
+Its image is
+\begin{equation}
+S_{\fD} \;:=\; \im(\rho_{\fD}) \;=\; \spn_{K}\{L_{1}^{-},\ldots,L_{m}^{-}\}\subseteq V_{-}^{*}.
+\end{equation}
+The \emph{effective wall rank} is $d_{\mathrm{eff}}(\fD):=\dim_{K} S_{\fD}$. In the example it is~$2$.
+
+Level~$j$ of the tower takes $j$ walls at a time and forms their wedge product, which is zero when they are linearly dependent. There are two towers. The ambient one forgets the decorations, and the decorated one keeps them.
+
+\begin{definition}[Ambient and decorated shadow towers]
+\label{def:towers}
+The \emph{ambient shadow tower} is
+\begin{equation}
+\Sh_{\amb}^{j}(\fD) \;=\; \im\!\left(\bigwedge\nolimits^{\!j}\rho_{\fD}\colon \bigwedge\nolimits^{\!j}E_{m}\longrightarrow \bigwedge\nolimits^{\!j}V_{-}^{*}\right) \;=\; \bigwedge\nolimits^{\!j}S_{\fD}.
+\end{equation}
+For a multi-index $I=\{i_{1}<\cdots<i_{j}\}$, write $\delta_{I}=(\delta_{i_{1}},\ldots,\delta_{i_{j}})$ and let $\mathscr{D}_{\fD}^{j}$ be the $K$-vector space generated by decoration words $[\delta_{I}]$. The \emph{decorated Pl\"ucker map} is
+\begin{equation}
+\Pl_{j,\fD}^{\dec}\colon \bigwedge\nolimits^{\!j}E_{m}\longrightarrow \bigwedge\nolimits^{\!j}V_{-}^{*}\otimes_{K}\mathscr{D}_{\fD}^{j},\qquad
+\Pl_{j,\fD}^{\dec}(e_{I}) \;=\; (L_{i_{1}}^{-}\wedge\cdots\wedge L_{i_{j}}^{-})\otimes [\delta_{I}],
+\end{equation}
+and the \emph{decorated shadow tower} is
+\begin{equation}
+\Sh_{\dec}^{j}(\fD) \;:=\; \im\!\left(\Pl_{j,\fD}^{\dec}\right).
+\end{equation}
+Thus $\Sh_{\dec}^{0}(\fD)=K$ (the residue level), and $\Sh_{\dec}^{1}(\fD)=\spn_{K}\{L_{i}^{-}\otimes[\delta_{i}]\}$.
+\end{definition}
+
+In the example with three walls, the ambient tower has the dimensions $1$, $2$, $1$ at the levels $0$, $1$, $2$. If the three decorations are equal, the decorated tower has the same dimensions. If they are different, it has $1$, $3$, $3$, because the decorations keep the three walls apart.
+
+A map from $\fD$ to $\fD'$ pulls the walls of $\fD'$ back to~$\fD$. \Cref{thm:A} says when it pulls back the towers as well.
+
+\begin{theorem}{Theorem A: strict support functoriality}{A}
+The assignment $\Sh_{\amb}^{\bullet}\colon \fD\mapsto \bigwedge^{\bullet}S_{\fD}$ is a strict contravariant functor on the category $\mathbf{AdmWall}$ of admissible broken-lattice data with morphisms compatible with $(\Lambda,Q)$ and inducing $T_{-}\colon V_{-}\to V_{-}'$ with $T_{-}^{*}(S_{\fD'})\subseteq S_{\fD}$. Call such a morphism decoration-preserving if, for each decoration $\delta$, $T_{-}^{*}$ maps the span of the $L_{i}'^{-}$ with $\delta_{i}'=\delta$ into the span of the $L_{i}^{-}$ with $\delta_{i}=\delta$. If the walls of every datum are listed according to a fixed linear order on the decorations, $\delta_{1}\leq\cdots\leq\delta_{m}$, then on the decoration-preserving subcategory the same statement holds for $\Sh_{\dec}^{\bullet}$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For $\Sh_{\amb}^{\bullet}$ this is the functoriality of exterior powers and the universal property of the image. For $\Sh_{\dec}^{\bullet}$ the pullback acts on the wedge and fixes the word. Take walls $i_{1}<\cdots<i_{j}$ of $\fD'$, and write each $T_{-}^{*}L_{i_{r}}'^{-}$ as a combination of walls $L_{k}^{-}$ with $\delta_{k}=\delta_{i_{r}}'$. Then $(L_{i_{1}}'^{-}\wedge\cdots\wedge L_{i_{j}}'^{-})\otimes[\delta_{i_{1}}',\ldots,\delta_{i_{j}}']$ is pulled back to a combination of terms $(L_{k_{1}}^{-}\wedge\cdots\wedge L_{k_{j}}^{-})\otimes[\delta_{k_{1}},\ldots,\delta_{k_{j}}]$ with $\delta_{k_{1}}\leq\cdots\leq\delta_{k_{j}}$. A term is zero if two of the $k_{r}$ agree. Otherwise, putting the $k_{r}$ in increasing order changes the wedge at most by a sign, and it does not change the word, because the walls of $\fD$ are listed in the order of their decorations. So the term lies in $\Sh_{\dec}^{j}(\fD)$. The order matters: if $L_{1}^{-},L_{2}^{-}$ are independent and $\delta_{1}\neq\delta_{2}$, the same two walls in the other order give $(L_{2}^{-}\wedge L_{1}^{-})\otimes[\delta_{2},\delta_{1}]$, which is not a multiple of $(L_{1}^{-}\wedge L_{2}^{-})\otimes[\delta_{1},\delta_{2}]$.
+\end{proof}
+
+\esrule
+
+\part{The Cocycle and the Class}
+\label{part:cohomology}
+
+\section{Analytic realization}
+\label{sec:realization}
+
+The tower is only linear algebra. To get functions from it, we replace each decorated wall by the analytic object that its decoration names. Let $\AAA_{\an}^{\bullet}(\fD)$, the graded analytic anomaly module, be the space of these objects. The \emph{analytic realization map}
+\begin{equation}
+\Phi_{\fD}\colon \Sh_{\dec}^{\bullet}(\fD)\longrightarrow \AAA_{\an}^{\bullet}(\fD)
+\end{equation}
+is specified by the alphabet, one face at a time. The table says which kind of object each decoration names:
+\begin{equation}
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|c}
+\text{decorated shadow} & \text{analytic realization} \\
+\hline
+L\otimes[\Lam] & \text{Bessel--Voronoi summation kernel} \\
+L\otimes[\App] & \text{Mordell / Appell--Lerch sum} \\
+L\otimes[\tfrac{1}{2}] & \text{Eichler integral} \\
+L\otimes[\sgn] & \text{false-theta / quantum modular cocycle} \\
+L_{I}\otimes[\indef] & \text{generalized error function (depth $|I|$)} \\
+L\otimes[\trce,\pi] & \text{representation-weighted trace term} \\
+L\otimes[\rep,\rho] & \text{vector-valued $\rho$-slash component} \\
+L\otimes[\dft] & \text{Wilson-loop / inserted-observable anomaly} \\
+\end{array}
+\end{equation}
+In degree zero there is also the residue map $\Phi_{\fD}^{0}\colon K\to \AAA_{\mathrm{res}}(\fD)$, for residue terms such as the $\frac{1}{4}\cot(\pi\theta)$ and $X\widehat{\Phi}(1)\pi(\tfrac{1}{2}-\theta)$ that Bessel--Voronoi summation produces. Finally, there are the finite products and iterated constructions for which a known completion kernel exists or is supplied as admissible data.
+
+\begin{theorem}{Theorem B: face-by-face existence}{B}
+For each of the five decorations $\Lam$, $\App$, $\tfrac{1}{2}$, $\sgn$, $\indef$ there is a theorem that gives an analytic object of the kind named in the table. Each has its own hypotheses.
+\begin{itemize}[leftmargin=2.6em]
+\item[($\Lam$)] Let $0<\theta<1$, and let $\Phi$ be the restriction to $(0,\infty)$ of a Schwartz function. Then $\sum_{m,n\geq1}\sin(2\pi n\theta)\,\Phi(mn/X)$ is the sum of two residue terms and of a series of Hankel transforms of $\Phi$, taken at the points $Xm(r+\theta)$ and $Xm(r+1-\theta)$ with $m\geq1$ and $r\geq0$ \cite{FitchTwoApparatuses}.
+\item[($\App$)] Let $\operatorname{Im}\tau>0$ and $u,v\in\C\setminus(\Z\tau+\Z)$. The Appell--Lerch sum $\mu(u,v;\tau)$ transforms under $\tau\mapsto-1/\tau$ like a Jacobi form of weight $\tfrac{1}{2}$, up to the Mordell integral $h(u-v;\tau)$ \cite[Proposition~1.5]{Zwegers}. Both functions are written out in \cite[Section~11.3]{FitchCM}.
+\item[($\tfrac{1}{2}$)] Let $\chi$ be an odd primitive Dirichlet character of conductor~$f$. Then $P_{\chi}=\sum_{n\geq1}\chi(n)q^{n^{2}}$ is an Eichler integral of the unary theta series $\sum_{n}n\chi(n)q^{n^{2}}$ of weight $\tfrac{3}{2}$, and its defect under $\Gamma_{0}(4f^{2})$ is a period integral of that series \cite[Lemmas~11.1 and~11.2]{FitchCM}.
+\item[($\sgn$)] The false theta functions $\sum_{n\equiv j\,(2N)}\sgn(n)\,q^{n^{2}/4N}$, $1\leq j\leq N-1$, are Eichler integrals of unary theta series of weight $\tfrac{3}{2}$. Their defect under $\mathrm{SL}_{2}(\Z)$ is a period integral, and they are vector-valued quantum modular forms \cite[Theorem~1.5, Corollary~1.6]{BringmannNazaroglu}.
+\item[($\indef$)] Take an indefinite lattice with $r$ indefinite directions and $r$ pairs of wall vectors that satisfy the conditions of \cite[Theorem~4.1]{Nazaroglu}. If the product of the differences of signs is replaced by the corresponding sum of generalized error functions $E_{r}$, the theta series transforms like a Jacobi form. The case $r=1$ is due to Zwegers \cite[Ch.~2]{Zwegers} and the case $r=2$ to Alexandrov, Banerjee, Manschot and Pioline \cite{ABMPerror}.
+\end{itemize}
+For $\trce$, $\rep$ and $\dft$ there is no such theorem, and we define no realization for them.
+\end{theorem}
+
+\begin{proof}
+These are theorems of the papers cited. We do not reprove them. They are stated together, with their hypotheses, in \cite[Proposition~6.2]{FitchCM}. There the case $\tfrac{1}{2}$ is proved, and the other four are quoted. The cases $\Lam$, $\App$ and $\tfrac{1}{2}$ are also proved in Lean, in the library \texttt{CompletionMachine} in the folder \texttt{lean} of the repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}. In the case $\sgn$ the library proves that the false theta functions are Eichler integrals of the series $\sum_{n\equiv j\,(2N)}n\,q^{n^{2}/4N}$ and that they have limits at the rational points. The defect under $\mathrm{SL}_{2}(\Z)$, the quantum modularity and the case $\indef$ are not proved there.
+\end{proof}
+
+\Cref{thm:B} does not construct $\Phi_{\fD}$ for a general datum. The table prescribes the kind of object for each decoration, and the five theorems give this object in the cases that they cover. In the same way \cite{FitchCM} constructs the map only for one wall of type $\tfrac{1}{2}$ and defines no map for $\trce$, $\rep$, $\dft$.
+
+For these three decorations the literature has the Selberg trace formula. It holds for a compact Riemann surface $\Gamma\backslash\HH$, a unitary representation of $\Gamma$ of finite dimension, and automorphic forms of weight $m\in\tfrac{1}{2}\Z$ \cite{Selberg1956,Hejhal1976}. Choi and Takhtajan derive it from a path integral by localization \cite[Sections~4.5 and~4.6]{ChoiTakhtajan}. In their derivation the weight enters as a Wilson line, and the representation enters through its character. The formula computes the trace of a heat operator. To read its terms as realizations of walls of type $\trce$, $\rep$, $\dft$ is a proposal of this paper, and it is not used in \cref{thm:C,thm:D}.
+
+At higher depth, Bringmann, Kaszian and Milas write a false theta function of rank two as a double Eichler integral \cite{BKM}. The rewriting $\App\!\to\!\tfrac{1}{2}$, a Mordell integral as an Eichler integral, is due to Zwegers. The bridge between Mordell and Eichler integrals at higher depth is in Males \cite{Males}.
+
+\section{The defect cocycle}
+\label{sec:cocycle}
+
+Move a function by a group element and subtract the function itself. What is left is the defect. Let $G$ be the relevant modular, metaplectic, Weyl, or boundary group/groupoid acting on the right on a function space~$\FF$, with action denoted $F\mapsto F|g$. For $F\in\FF$ and $g\in G$, the \emph{defect operator} is
+\begin{equation}
+D_{g}(F) \;:=\; F|g - F.
+\end{equation}
+So $F$ is invariant exactly when all its defects are zero. If you move by $g$ and then by $h$, the whole change is the first change, moved by~$h$, plus the second one:
+
+\begin{lemma}[Cocycle identity]
+\label{lem:cocycle}
+For all $g,h\in G$,
+\begin{equation}
+D_{gh}(F) \;=\; D_{g}(F)|h \,+\, D_{h}(F).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+D_{gh}(F)
+&= F|gh - F \\
+&= (F|g)|h - F \\
+&= (F|g)|h - F|h + F|h - F \\
+&= (F|g - F)|h + (F|h - F) \\
+&= D_{g}(F)|h + D_{h}(F). \qedhere
+\end{align*}
+\end{proof}
+
+So $D(F)\in Z^{1}(G,\FF)$ is a $1$-cocycle whenever $\FF$ is a right $G$-module.
+
+\section{The coefficient module and the obstruction class}
+\label{sec:class}
+
+The coefficient module is the space of the functions that we may add to $F_{\fD}$. We start with the functions that the walls supply:
+\begin{equation}
+\ML_{\fD} \;:=\; \Phi_{\fD}\!\left(\Sh_{\dec}^{\bullet}(\fD)\right),
+\end{equation}
+which is the analytic anomaly module, realized from the decorated tower. Group cohomology needs a module that $G$ maps to itself, and a translate $A|g$ of an element of $\ML_{\fD}$ need not lie in $\ML_{\fD}$. So we take the span of all translates:
+\begin{equation}
+\boxed{\;
+\ML_{\fD}^{G} \;:=\; \spn_{K}\!\left\{A|g \,:\, A\in\ML_{\fD},\ g\in G\right\}.
+\;}
+\end{equation}
+
+\begin{definition}[Admissibility]
+\label{def:admissible}
+The datum $\fD$ is \emph{admissible relative to $\ML_{\fD}^{G}$} if
+\begin{equation}
+D_{g}(F_{\fD})\in \ML_{\fD}^{G}\qquad \forall g\in G.
+\end{equation}
+\end{definition}
+
+If the datum is admissible, then $D(F_{\fD})\in Z^{1}(G,\ML_{\fD}^{G})$ and we may pass to cohomology. In $H^{1}(G,\ML_{\fD}^{G})$ two cocycles count as equal if they differ by $D(A)$ for some $A\in\ML_{\fD}^{G}$. These $D(A)$ are called \emph{coboundaries}.
+
+The datum is \emph{non-trivial} if moreover $F_{\fD}\notin\ML_{\fD}^{G}$. If $F_{\fD}$ did lie in the module, then $A=-F_{\fD}$ would solve the completion problem with $\widehat{F}_{\fD}=0$, and the class would vanish for no interesting reason. For a non-trivial datum every completion is nonzero.
+
+Take $F(x)=x$ with the translations by $\Z$ again. (It is not a lattice sum, but from here on we use only the function, the group and the module.) The constants contain every defect~$n$, so $F$ is admissible relative to them. No constant makes $F$ periodic, and the class of $F$ is not zero. If the staircase is in the module as well, then $D_{n}(-\lfloor x\rfloor)=-n$. So the defect of $F$ is a coboundary, and the class is zero. In both cases $F$ is non-trivial.
+
+\begin{theorem}{Theorem C: the obstruction criterion}{C}
+Suppose $\fD$ is admissible relative to $\ML_{\fD}^{G}$. Define
+\begin{equation}
+\Def(\fD) \;:=\; [D(F_{\fD})] \;\in\; H^{1}\!\bigl(G,\,\ML_{\fD}^{G}\bigr).
+\end{equation}
+Then a completion
+\[
+\widehat{F}_{\fD} \;=\; F_{\fD}+A_{\fD},\qquad A_{\fD}\in\ML_{\fD}^{G},\qquad \widehat{F}_{\fD}|g=\widehat{F}_{\fD}\quad\forall g\in G,
+\]
+exists if and only if
+\begin{equation}
+\boxed{\; \Def(\fD) \;=\; 0\;\in\;H^{1}\!\bigl(G,\,\ML_{\fD}^{G}\bigr).\;}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) If $\widehat{F}_{\fD}=F_{\fD}+A_{\fD}$ is $G$-invariant, then $D(\widehat{F}_{\fD})=0$, and by linearity of $D$,
+\[
+D(F_{\fD}) \;=\; -\,D(A_{\fD}).
+\]
+The right side is a coboundary, so $[D(F_{\fD})]=0$.
+
+\smallskip
+($\Leftarrow$) If $[D(F_{\fD})]=0$ in $H^{1}(G,\ML_{\fD}^{G})$, then by definition there exists a cochain $A_{\fD}\in C^{0}(G,\ML_{\fD}^{G})=\ML_{\fD}^{G}$ with
+\[
+D(A_{\fD}) \;=\; -\,D(F_{\fD}).
+\]
+Then $D(F_{\fD}+A_{\fD})=0$, that is, $\widehat{F}_{\fD}:=F_{\fD}+A_{\fD}$ satisfies $\widehat{F}_{\fD}|g=\widehat{F}_{\fD}$ for all $g\in G$. \qedhere
+\end{proof}
+
+How many completions are there? For $F(x)=x$ and the module of the constants and the staircase, $-\lfloor x\rfloor+c$ works for every constant~$c$, and nothing else does. So one solution gives all the others: add the invariant elements of the module to it, and you get each solution exactly once. This is what \emph{torsor} means.
+
+\begin{theorem}{Theorem D: the completion torsor}{D}
+If $\Def(\fD)=0$, the set
+\begin{equation}
+\Comp(\fD) \;:=\; \bigl\{A\in\ML_{\fD}^{G} \,:\, D(A)=-D(F_{\fD})\bigr\}
+\end{equation}
+of trivializing cochains is a torsor over the invariants
+\begin{equation}
+H^{0}\!\bigl(G,\,\ML_{\fD}^{G}\bigr) \;=\; \bigl(\ML_{\fD}^{G}\bigr)^{G}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:C} the set $\Comp(\fD)$ is not empty. Let $A,A'\in\Comp(\fD)$. Then $D(A'-A)=0$, so $A'-A\in (\ML_{\fD}^{G})^{G}$. Conversely, for any $B\in(\ML_{\fD}^{G})^{G}$, $D(A+B)=D(A)+D(B)=D(A)$, so $A+B\in\Comp(\fD)$. The action is free and transitive.
+\end{proof}
+
+\begin{remark}[The trichotomy]
+\label{rem:trichotomy}
+\Cref{thm:C,thm:D} together give three cases:
+\begin{equation}
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|c}
+\text{condition on } D(F_{\fD}) & \text{status of } F_{\fD}\\
+\hline
+D(F_{\fD})=0 & \text{ordinary modular / unbroken object} \\
+{[D(F_{\fD})]=0,}\ D(F_{\fD})\neq 0 & \text{broken but completable in } \ML_{\fD}^{G} \\
+{[D(F_{\fD})]\neq 0} & \text{obstructed relative to } \ML_{\fD}^{G}
+\end{array}
+\end{equation}
+For the translations by $\Z$ all three occur. The function $1$ is in the first row. The function $x$ is in the second row if the module is the constants and the staircase, and in the third if it is the constants alone. So the third row is a statement about the chosen module only. In a larger module the class may be zero. This is the ``sideways'' direction (Section~\ref{sec:enlargement}).
+\end{remark}
+
+\section{Filtered depth}
+\label{sec:depth}
+
+The depth of a completion says how many walls it needs at a time. For this we filter the module $\ML_{\fD}^{G}$ by decorated wall degree:
+\begin{equation}
+W_{r}\ML_{\fD}^{G} \;:=\; \spn_{G}\!\left(\sum_{j\leq r}\Phi_{\fD}^{j}\,\Sh_{\dec}^{j}(\fD)\right),\qquad W_{0}\subseteq W_{1}\subseteq W_{2}\subseteq\cdots.
+\end{equation}
+So $W_{r}$ is spanned by the translates of what at most $r$ walls at a time supply. For a cochain $A\in\ML_{\fD}^{G}$, write $\deg(A) = \min\{r:A\in W_{r}\ML_{\fD}^{G}\}$, the largest wall degree that $A$ needs.
+
+There are two depths. The first belongs to the datum, and the second to one chosen chain.
+
+\begin{definition}[Theorem E: completion depth and chain depth]
+\label{def:depth}
+For an admissible \emph{completable} datum,
+\begin{equation}
+\operatorname{depth}_{\mathrm{comp}}(\fD) \;:=\; \min_{A\,:\,D(A)=-D(F_{\fD})}\deg(A).
+\end{equation}
+For a chosen chain $c_{k}$ in $\bigwedge^{\bullet}E_{m}$,
+\begin{equation}
+\operatorname{depth}_{\an}(c_{k}) \;:=\; \max\!\left\{j \,:\, \Phi_{\fD}^{j}\,\Pl_{j,\fD}^{\dec}\!\left(\LL_{\fD}^{k-j}c_{k}\right)\neq 0\right\},
+\end{equation}
+where $\LL_{\fD}$ is the decorated lowering tower (the analytic-side lowering operator paired with the cochain-level lowering on $E_{m}$), and the convention is $\operatorname{depth}=\bot_{\mathrm{anom}}$ when no such $j$ exists.
+\end{definition}
+
+\begin{remark}[Why two depths]
+$\operatorname{depth}_{\mathrm{comp}}$ is invariant: it does not depend on the choice of trivialization. $\operatorname{depth}_{\an}$ depends on the chain, and it is what code or an explicit recursion computes. A chain produces a cochain $A$, and we call the chain completing if this $A$ completes the datum. For any completing chain with $\operatorname{depth}_{\an}\neq\bot_{\mathrm{anom}}$ we have $\operatorname{depth}_{\mathrm{comp}}\leq\operatorname{depth}_{\an}$. The reason is that $A$ is a sum of terms $\Phi_{\fD}^{j}(\cdot)$ with $j\leq\operatorname{depth}_{\an}$, so it lies in $W_{\operatorname{depth}_{\an}}$. If $\operatorname{depth}_{\an}=\bot_{\mathrm{anom}}$, then $A=0$, so $F_{\fD}$ is already invariant and $\operatorname{depth}_{\mathrm{comp}}=0$.
+\end{remark}
+
+\section{The escalator: up, down, sideways}
+\label{sec:escalator}
+
+The construction runs in three directions. In the next statement $\Pi_{\Gamma}$ is a spectral projection and $\Sigma$ an observable. Both are explained in \cref{sec:down-spectral}.
+
+\begin{principle}[The three directions]
+\label{prin:escalator}
+The theorem organizes into three orthogonal motions on the structure $(\fD,\,\ML_{\fD}^{G},\,F_{\fD})$:
+\begin{align*}
+\textbf{up}\quad      &\fD\;\longrightarrow\;\Sh_{\dec}^{\bullet}\;\longrightarrow\;\ML_{\fD}^{G}\;\longrightarrow\;[D(F_{\fD})], \\
+\textbf{down}\quad    &[D(F_{\fD})]=0\;\longrightarrow\;A_{\fD}\;\longrightarrow\;\widehat{F}_{\fD}\;\longrightarrow\;\Pi_{\Gamma}\widehat{F}_{\fD}\;\longrightarrow\;\Sigma\Pi_{\Gamma}\widehat{F}_{\fD}, \\
+\textbf{sideways}\quad &\ML_{\fD}^{G}\hookrightarrow \NN_{\fD}^{G},\quad H^{1}(G,\ML)\to H^{1}(G,\NN).
+\end{align*}
+The up direction extracts the obstruction class. The down direction realizes the completion at successive faces. The sideways direction enlarges the coefficient module and may kill a class that did not vanish.
+\end{principle}
+
+\esrule
+
+\Needspace*{18\baselineskip}
+\part{The Coefficient Tower}
+\label{part:coefficients}
+
+\section{Why the coefficient module must be larger than expected}
+\label{sec:enlargement}
+
+\Cref{thm:C} is short because it leaves the module $\ML_{\fD}^{G}$ open. As the example $F(x)=x$ shows, completion is \emph{relative to a choice of coefficient module}, and that choice determines whether a class is obstructed or completable. Marcolli's program over the past two decades supplies settings in which to choose it.
+
+\begin{definition}[The seven-layer coefficient hierarchy]
+\label{def:hierarchy}
+The hierarchy is a sequence of seven settings, each allowing defects that the one before it has no place for:
+\begin{equation}
+\boxed{\;
+\ML_{\mathrm{hol}}\;\rightsquigarrow\;\ML_{\mathrm{harm\text{-}Maass}}\;\rightsquigarrow\;\ML_{\mathrm{vector}}\;\rightsquigarrow\;\ML_{\mathrm{pseudo}}\;\rightsquigarrow\;\ML_{\mathrm{NC}}\;\rightsquigarrow\;\ML_{\mathrm{spec}}\;\rightsquigarrow\;\ML_{\mathrm{stable}}.
+\;}
+\end{equation}
+\begin{itemize}[leftmargin=2em]
+\item $\ML_{\mathrm{hol}}$: holomorphic functions on $\HH$ of moderate growth, $|f(\tau)|\leq C(1+|\tau|^{a}+y^{-b})$ for some $a,b,C>0$. This is Knopp's coefficient module; it is stable under every weight-$k$ slash action with a unitary multiplier.
+\item $\ML_{\mathrm{harm\text{-}Maass}}$: harmonic Maass forms; admits the Bruinier--Funke shadow operator $\xis_{k}$.
+\item $\ML_{\mathrm{vector}}$: vector-valued automorphic forms with $\rho$-slash action; the natural home of the period-polynomial defect.
+\item $\ML_{\mathrm{pseudo}}$: pseudo-measures on the invisible boundary $\partial_{\mathrm{inv}} = \PP^{1}(\R)/\Gamma$ in the sense of Manin--Marcolli; admits Lévy--Mellin transforms.
+\item $\ML_{\mathrm{NC}}$: noncommutative coefficient algebras $\BB_{\partial,\fD}$ realized as crossed-product $C^{*}$-algebras of the boundary action, with coefficients in $K_{0}(\BB_{\partial,\fD})$ or $HC^{\bullet}(\BB_{\partial,\fD})$.
+\item $\ML_{\mathrm{spec}}$: spectral-triple data $(\AAA,\HHil,D)$ with their associated zeta functions $\zeta_{a}(s)=\Tr(a|D|^{s})$ (\cref{sec:spectral}).
+\item $\ML_{\mathrm{stable}}$: spectrum-valued / homotopy-theoretic coefficients, e.g.\ Grothendieck-ring or assembler-category targets, where $H^{1}(G,-)$ is replaced by $\pi_{0}\,\mathbf{R}\!\operatorname{Map}_{G}(\mathbf{1},-[1])$.
+\end{itemize}
+The arrows are changes of setting, not inclusions: an algebra or a spectral triple is not a module of the same kind as a space of functions, and harmonic Maass forms do not contain all holomorphic functions. Where a statement below needs an inclusion of $G$-modules, it names one.
+\end{definition}
+
+The first two settings are those of classical mock modular forms. The third is forced by half-integral weight and the period-polynomial defect (Eichler--Shimura). (If $k\leq0$ is an integer and the shadow is a cusp form, the defect $D_{\gamma}(g^{*})$ is a polynomial in~$\tau$, the period polynomial.) The remaining four come from Marcolli's program. They are needed when the boundary is invisible (\cref{sec:boundary}), the dynamics is thermal (\cref{sec:KMS}), the data is spectral (\cref{sec:spectral}), or the coefficients are stable.
+
+The next theorem says what happens to a class when the module grows. By part (ii), one new element is always enough to make it zero. In part (iii), where the shadow is a cusp form, this element is the Eichler integral. (A unitary multiplier is a factor of absolute value~$1$ in the slash action. It is needed when $k$ is not an integer.)
+
+\begin{theorem}{Theorem G: enlargement functoriality}{G}
+Let $F$ lie in a space $\FF$ of functions on which $G$ acts, and let $\ML$ be a $G$-module over the ground field $K$, containing all the values $D_{g}(F)$.
+\begin{itemize}[leftmargin=2em]
+\item[(i)] For an inclusion $\ML\hookrightarrow\NN$ of $G$-modules, the induced map
+\begin{equation}
+H^{1}(G,\ML) \;\longrightarrow\; H^{1}(G,\NN)
+\end{equation}
+sends $[D(F)]_{\ML}$ to $[D(F)]_{\NN}$. If $\NN\subseteq\FF$, the image is zero exactly when $F\in\NN+\FF^{G}$.
+\item[(ii)] Every class dies in an enlargement by one dimension: $\NN=\ML\oplus K e$ with $e|g=e-D_{g}(F)$ is a $G$-module containing $\ML$, and $[D(F)]_{\NN}=0$.
+\item[(iii)] Let $G\subseteq\mathrm{SL}_{2}(\Z)$ have finite index and act by the weight-$k$ slash action, $k$ real, with a unitary multiplier. Let $F$ be holomorphic on $\HH$, with $F+g^{*}$ invariant, where $g\neq 0$ is a cusp form of weight $2-k$ and the conjugate multiplier. Then $F$ is admissible relative to $\ML_{\mathrm{hol}}$ and obstructed there, and it is completable in $\ML_{\mathrm{hol}}\oplus\C g^{*}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(i) The first claim is functoriality of $H^{1}$. For the second, $[D(F)]_{\NN}=0$ means $D(F+A)=0$ for some $A\in\NN$, that is, $F+A\in\FF^{G}$.
+
+(ii) By \cref{lem:cocycle}, $(e|g)|h=e-D_{h}(F)-D_{g}(F)|h=e-D_{gh}(F)=e|gh$, so $\NN$ is a right $G$-module. And $D_{g}(e)=-D_{g}(F)$, so $e$ is a trivializing cochain.
+
+(iii) \emph{Admissible.} Since $|g(\tau)|\,y^{1-k/2}$ is bounded and $g$ decays exponentially at the cusps, the integral for $g^{*}$ is bounded by a power of $1/y$ for $y\leq 1$ and is bounded for $y\geq 1$. So $g^{*}$ has moderate growth, and so has $D_{\gamma}(g^{*})=g^{*}|\gamma-g^{*}$. By invariance $D_{\gamma}(F)=-D_{\gamma}(g^{*})$, and the left side is holomorphic.
+
+\emph{Obstructed.} Suppose $A\in\ML_{\mathrm{hol}}$ and $F+A$ is invariant. Then $H:=g^{*}-A=(F+g^{*})-(F+A)$ is invariant of weight $k$, has moderate growth, and satisfies $\xis_{k}H=-g$, that is, $\partial_{\bar\tau}H=\overline{g}/(2iy^{k})$. The form $gH\,d\tau$ is $G$-invariant, because the weights add to $2$ and the multipliers cancel, and
+\[
+d(gH\,d\tau) \;=\; g\,\partial_{\bar\tau}H\;d\bar\tau\wedge d\tau \;=\; |g|^{2}\,y^{-k}\,dx\wedge dy .
+\]
+Integrate over a fundamental domain cut off at height $T$ in each cusp. By Stokes' theorem the integral equals the sum of the integrals of $gH\,d\tau$ over the cut-off horocycles, and these tend to $0$ as $T\to\infty$: at every cusp $g$ decays exponentially and $H$ grows at most like a power of $y$. So $\int|g|^{2}y^{-k}\,dx\,dy=0$ and $g=0$, a contradiction.
+
+\emph{Completable.} $g^{*}|\gamma=g^{*}-D_{\gamma}(F)$ lies in $\ML_{\mathrm{hol}}\oplus\C g^{*}$, so this is a $G$-module, and $A=g^{*}$ completes $F$ in it. The sum is direct because $g^{*}$ is not holomorphic.
+\end{proof}
+
+Part (iii) is the injectivity half of the Eichler cohomology theorem, by which every class in $H^{1}(G,\ML_{\mathrm{hol}})$ comes from a cusp form in this way \cite{KnoppMawi2010,Neururer2018}. The cusp condition is needed. The Eisenstein series $E_{2}$ (weight $2$, constant shadow) and Zagier's generating function of class numbers (weight $3/2$, shadow a multiple of $\theta$, \cite{HirzebruchZagier}) have moderate growth themselves. So they lie in $\ML_{\mathrm{hol}}$ and are trivial data there: $A=-E_{2}$ completes $E_{2}$ to zero. At $k_{P}=3/2$ this matters: part (iii) says nothing about a shadow of weight $1/2$ with a constant term, such as $\theta$ itself.
+
+Part (ii) is formal. It holds for every class, and for the same reason it says little. In the example $F(x)=x$ with the constants, the new element $e$ has to satisfy $e|n=e-n$. The function $-\lfloor x\rfloor$ does this, but so does $-x$, which completes $F$ to zero. In general the module $\ML\oplus Ke$ is the same whether $e$ is realized by $g^{*}$ or, when $F\notin\ML$, by the trivial choice $-F$. What singles out $g^{*}$ is the analytic condition $\xis_{k}\widehat{F}=-g$.
+
+Finding such a realization is the work done in each setting. For a scalar defect it is done with vector-valued forms and period polynomials (Eichler--Shimura, Knopp--Mawi, Raji). For a boundary defect with no function-valued restriction it is done with Lévy--Mellin pseudo-measures (Manin--Marcolli), and for nested defects with Birkhoff factorization (Connes--Kreimer, Marcolli--Port; \cref{sec:Birkhoff}).
+
+\section{The boundary algebra}
+\label{sec:boundary}
+
+The modular group $\Gamma$ also acts on the boundary of the upper half-plane, the real line together with~$\infty$. Every orbit is dense, so a continuous function on the quotient $\PP^{1}(\R)/\Gamma$ is constant. The Manin--Marcolli boundary realization makes precise what it means for the shadow to live there, where ordinary functions do not. Let $\partial_{\mathrm{inv}}$ denote this quotient, the invisible boundary, as a noncommutative space. In place of functions on it one uses the boundary algebra
+\begin{equation}
+\BB_{\partial,\fD} \;:=\; C(\PP^{1}(\R))\rtimes\Gamma
+\end{equation}
+which is the crossed product of continuous functions on the boundary by the modular action. It contains these functions and the elements of~$\Gamma$, and in it $\gamma f\gamma^{-1}$ is the function~$f$ moved by~$\gamma$.
+
+A boundary pseudo-measure is a $W$-valued function on pairs of rational points
+\begin{equation}
+\mu_{\fD}\colon \PP^{1}(\Q)\times \PP^{1}(\Q)\longrightarrow W_{\fD}
+\end{equation}
+satisfying the chain identities
+\begin{equation}
+\mu(\alpha,\alpha)=0,\quad \mu(\alpha,\beta)+\mu(\beta,\alpha)=0,\quad \mu(\alpha,\beta)+\mu(\beta,\gamma)+\mu(\gamma,\alpha)=0.
+\end{equation}
+These are the rules of an integral from $\alpha$ to~$\beta$. For example, a cusp form $f$ of weight~$2$ gives the pseudo-measure $\mu(\alpha,\beta)=\int_{\alpha}^{\beta}f(\tau)\,d\tau$. When $\mu$ is also equivariant, $\mu(\gamma^{-1}\alpha,\gamma^{-1}\beta)=\mu(\alpha,\beta)|\gamma$, the chain identities make $c_{\gamma}:=\mu(\gamma^{-1}\alpha_{0},\alpha_{0})$ satisfy $c_{\gamma\eta}=c_{\gamma}|\eta+c_{\eta}$, the cocycle identity of \cref{lem:cocycle}, for every base point $\alpha_{0}\in\PP^{1}(\Q)$.
+
+The Lévy--Mellin transform is the analogue of the Mellin transform supported on $\partial_{\mathrm{inv}}$ rather than the upper half-plane interior. It gives a boundary replacement for Mellin transforms of cusp forms when no function-valued restriction exists.
+
+\section{Thermal completion: the cooling morphism}
+\label{sec:KMS}
+
+The Connes--Marcolli theory of $\mathrm{GL}_{2}$ quantum statistical systems supplies a thermodynamic refinement: it adds a temperature. The boundary algebra $\BB_{\partial,\fD}$ may carry a one-parameter group of automorphisms $\sigma_{t}$ (a modular flow), that is, a time evolution. Then the pair $(\BB_{\partial,\fD},\sigma_{t})$ is a $C^{*}$-dynamical system. Its equilibrium states are called KMS states. Each belongs to one temperature, as for a gas, and $\beta$ is the inverse temperature, so a large $\beta$ means cold. The pattern to keep in mind is that of the Bost--Connes system:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{High temperature} ($0<\beta\leq 1$): a unique KMS state, of type $\mathrm{III}_{1}$; no preferred completion.
+\item \textbf{Low temperature} ($\beta>1$): symmetry broken, extremal states of type $\mathrm{I}_{\infty}$ parametrized by arithmetic data.
+\item \textbf{Ground states} ($\beta=\infty$): limits of the low-temperature states, whose values on the arithmetic subalgebra carry the arithmetic invariants.
+\end{itemize}
+These are the statements of Bost and Connes \cite[Theorem~5]{BostConnes}. The classification is restated in \cite[Theorem~1.7]{ConnesMarcolliQLattices}. For the $\mathrm{GL}_{2}$ system the transitions are at $\beta=1$ and $\beta=2$. There is no KMS state for $0<\beta<1$ \cite[Corollary~1.32]{ConnesMarcolliQLattices}, \cite[Theorem~3.7]{LLN}. At $\beta=1$ there are KMS states, infinitely many, and their classification is a conjecture \cite[Remark~4.8]{LLN}. The corollary of Connes and Marcolli is stated for $\beta\leq1$, and \cite[Remark~3.8]{LLN} corrects it at $\beta=1$. For $1<\beta\leq 2$ there is exactly one \cite[Theorem~4.1]{LLN}. For $\beta>2$ the extremal states correspond bijectively to the invertible $\Q$-lattices up to scaling, that is, to the points of the Shimura variety \cite[Theorem~1.26]{ConnesMarcolliQLattices}.
+
+The cooling morphism (\cite{ConnesMarcolliBook}, Ch.\ 4, \S 4.8; the surrounding \S\S 4.7--4.10 set it in the category of endomotives) is a homomorphism of algebras, equivariant for the scaling action of $\R_{+}^{*}$, from the algebra of the dual system at inverse temperature $\beta$ to trace-class-operator-valued functions on the space of regular extremal KMS$_{\beta}$ states. The cokernel of this morphism, taken in cyclic modules, is the object on which the spectral realization of zeros of $L$-functions is built \cite{CCM}.
+
+\begin{principle}[Training as cooling]
+\label{prin:training}
+We read a trained transformer as a cooled state of an untrained model: the untrained system is a high-temperature KMS state; training is a finite-time analogue of cooling, with $\beta$ increasing; the trained model is a low-temperature ground state with bounded operator structure. The framework's empirical predictions about Pythia checkpoint trajectories (signature stabilization, $n_{\mathrm{negative}}$ convergence) are testable instances of this cooling in action.
+\end{principle}
+
+\section{Spectral triples: boundary determines bulk}
+\label{sec:spectral}
+
+The Cornelissen--Marcolli construction recovers a surface from its boundary, and so it supplies the holographic completion. Take a Schottky group $\Gamma\subset\mathrm{PSL}_{2}(\C)$ of rank $g\geq 2$, a free group on $g$ generators that acts on the sphere $\PP^{1}(\C)$. Its orbits accumulate on a fractal set, the limit set $\Lambda_{\Gamma}\subset\PP^{1}(\C)$. Away from the limit set the quotient is a compact Riemann surface $X=\Gamma\backslash(\PP^{1}(\C)-\Lambda_{\Gamma})$.
+
+On the limit set, with its Patterson--Sullivan measure, one constructs a spectral triple $(\AAA,\HHil,D)$: an algebra that acts on a Hilbert space, and an operator $D$ that plays the role of the derivative. Here $\AAA$ is a dense subalgebra of the commutative algebra $C(\Lambda_{\Gamma})$. (It is not the crossed product by $\Gamma$, which carries no finitely summable triple.) The zeta functions
+\begin{equation}
+\zeta_{a}(s) \;=\; \Tr\!\left(a\,|D|^{s}\right),\qquad a\in \AAA,
+\end{equation}
+taken for all $a\in\AAA$ together, determine the (anti-)complex isomorphism class of~$X$. So the shadow on the limit set, here these zeta functions, determines the bulk geometry.
+
+\section{Birkhoff factorization for nested defects}
+\label{sec:Birkhoff}
+
+Walls can be nested like the subdivergences of a Feynman diagram, and then the inner defects have to be subtracted first. The Connes--Kreimer renormalization Hopf algebra supplies the recursion for the down direction. Suppose:
+\begin{itemize}[leftmargin=2em]
+\item the decorated wall data form a connected graded commutative Hopf algebra $H_{\fD}$. Each arrangement $X$ comes with a finite set of sub-arrangements $X'$, called admissible, and with a quotient $X/X'$ for each of them. The coproduct of $X$ is $X\otimes1+1\otimes X$ plus the sum of $X'\otimes X/X'$ over this set, and the empty arrangement and $X$ itself are not in the set \cite[Theorem~18.5]{FitchCM};
+\item the analytic target is a commutative unital Rota--Baxter algebra $(A,R)$ of weight $-1$, so that $R(a)R(b)+R(ab)=R(aR(b))+R(R(a)b)$, with $R$ idempotent.
+\end{itemize}
+Then any admissible character $\phi\colon H_{\fD}\to A$, that is, a homomorphism of algebras, admits a unique Birkhoff factorization
+\begin{equation}
+\phi \;=\; \phi_{-}^{-1}\,\star\,\phi_{+},
+\end{equation}
+in which $\phi_{\pm}$ are characters with values in subalgebras determined by $R$, given by the BPHZ-style recursions
+\begin{equation}
+\phi_{-}(X) \;=\; -R\Bigl(\phi(X)+\sum \phi_{-}(X')\,\phi(X'')\Bigr),\qquad
+\phi_{+}(X) \;=\; (1-R)\Bigl(\phi(X)+\sum \phi_{-}(X')\,\phi(X'')\Bigr).
+\end{equation}
+The sums run over the terms $X'\otimes X''$ of the coproduct of $X$ in which both factors have positive degree. The product $\phi\star\psi$ uses the whole coproduct and is the sum of the terms $\phi(X')\,\psi(X'')$. Here $\phi_{-}$ is the counter-shadow and $\phi_{+}$ is the renormalized completion.
+
+For example, let $R$ keep the pole part of a Laurent series in~$u$, and let $X$ have no nesting, so that the sums are empty. If $\phi(X)=1/u+5$, then $\phi_{-}(X)=-1/u$ removes the pole and $\phi_{+}(X)=5$ is left. In \cref{thm:H}, $\varepsilon$ is the counit, and $\ker\varepsilon$ is the part of positive degree.
+
+\begin{theorem}{Theorem H: Birkhoff completion}{H}
+Let $H_{\fD}$ be a connected graded commutative Hopf algebra and $(A,R)$ a commutative unital Rota--Baxter algebra of weight $-1$ with $R$ idempotent. Then every character $\phi\colon H_{\fD}\to A$ has a unique factorization $\phi=\phi_{-}^{-1}\star\phi_{+}$ with $\phi_{-}(\ker\varepsilon)\subseteq R(A)$ and $\phi_{+}(\ker\varepsilon)\subseteq\ker R$, and it is given by the recursion above.
+
+Let $G$ also act on $A$ from the right by algebra automorphisms commuting with $R$, and write $\phi^{g}(X)=\phi(X)|g$. Then $\phi_{+}$ is $G$-invariant if and only if the multiplicative defects
+\[
+\chi_{g} \;:=\; \phi^{g}\star\phi^{-1},\qquad g\in G,
+\]
+take values in $R(A)$ on $\ker\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Existence, and the fact that the recursion produces characters, is the algebraic Birkhoff decomposition of Connes and Kreimer \cite{ConnesKreimer}, in the generality of Rota--Baxter algebras \cite{EFGK}. For uniqueness, note that $R(A)$ and $\ker R=(1-R)(A)$ are subalgebras of $A$ by the Rota--Baxter identity, and $R(A)\cap\ker R=0$. So the characters sending $\ker\varepsilon$ into $R(A)$ form a group $G_{-}$ under $\star$, those sending it into $\ker R$ form a group $G_{+}$, and $G_{-}\cap G_{+}=\{\varepsilon\}$. Two factorizations of $\phi$ differ by an element of this intersection.
+
+Each $g$ commutes with $R$, so it preserves $G_{-}$ and $G_{+}$, and $(\phi\star\psi)^{g}=\phi^{g}\star\psi^{g}$. If $\phi_{+}^{g}=\phi_{+}$, then $\chi_{g}=(\phi_{-}^{-1})^{g}\star\phi_{+}\star\phi_{+}^{-1}\star\phi_{-}=(\phi_{-}^{-1})^{g}\star\phi_{-}\in G_{-}$. Conversely, if $\chi_{g}\in G_{-}$, then $\phi^{g}=(\chi_{g}\star\phi_{-}^{-1})\star\phi_{+}$ is a factorization of $\phi^{g}$, and so is $(\phi_{-}^{-1})^{g}\star\phi_{+}^{g}$. By uniqueness $\phi_{+}^{g}=\phi_{+}$.
+\end{proof}
+
+This is the counterpart of \cref{thm:C} for nested defects. The renormalized character $\phi_{+}$ is a completion in the sense of this paper, an invariant object, exactly when the symmetry changes $\phi$ by a counterterm. When wall data $\fD$ have such a character attached, with $F_{\fD}=\phi(X)$ for some $X\in H_{\fD}$, we call $\phi_{+}(X)$ the Birkhoff completion of $F_{\fD}$.
+
+\esrule
+
+
+\section{Three further layers of the coefficient tower}
+\label{sec:agent_report_upgrades_final}
+Three more layers belong to the coefficient tower. The short obstruction theorem does not show them.
+
+The first is for measured cocycles, which satisfy the cocycle identity only approximately. They belong to a quasi-cohomology layer before they belong to strict group cohomology. A \emph{quasimorphism} is a real function $\psi$ on a group for which $\psi(gh)-\psi(g)-\psi(h)$ is bounded, and it is homogeneous if $\psi(g^{n})=n\psi(g)$. For example, the staircase is a quasimorphism on the group~$\R$, because $\lfloor x+y\rfloor-\lfloor x\rfloor-\lfloor y\rfloor$ is $0$ or~$1$. For trivial real coefficients, with $QH^1$ the homogeneous quasimorphisms and $H_b^2$ bounded cohomology, the sequence
+\[
+  0\to H^1\to QH^1\to H_b^2\to H^2
+\]
+is exact. So the strict class \(\Def(\fD)\in H^1(G,\ML)\) is the limiting object obtained when the cocycle defect vanishes. In empirical applications the measured quantity is
+\[
+  \delta\beta(\gamma,\eta)
+  =\beta_{\gamma\eta}-\beta_\gamma|\eta-\beta_\eta,
+\]
+with loss \(\sum\|\delta\beta\|^2\).
+
+The second layer changes the coefficients: a class that does not vanish over the integers may vanish when fractions are allowed. A standard prototype is the Meyer--Maslov cocycle, with the sequence
+\[
+  0\to \Z\to \Q\to \Q/\Z\to0.
+\]
+Let $\operatorname{MCG}_g$ be the mapping class group of a surface of genus~$g$. For $g=1,2$ the Meyer signature class in \(H^2(\operatorname{MCG}_g,\Z)\) is torsion. It becomes a coboundary over $\Q$, the Meyer function is the trivialization, and the connecting homomorphism recovers the class from the Meyer function modulo $\Z$. For $g\geq 3$ the class has infinite order and no such trivialization exists on the whole group, though a Meyer function still exists on the hyperelliptic subgroup. This is the mechanism of \cref{thm:G}, here in degree two: the class vanishes after the coefficient module has been enlarged.
+
+The third layer is on the boundary. The boundary of the upper half-plane is the circle $\mathrm{SL}_{2}(\R)/P=K/M$, where $P$ is the group of upper triangular matrices, $K$ the group of rotations and $M=\{\pm1\}$. The Poisson transform takes functions on this circle to eigenfunctions of the Laplacian on the half-plane. A magnetic potential, a real $1$-form~$A$, changes the Laplacian to
+\[
+  \Delta_A=(d+iA)^*(d+iA),
+\]
+and $A$ and $A+d\phi$ give the same operator up to a change of phase. Take an orientable surface of finite area with exactly one cusp, and let $A$ be a constant multiple of $dx$ near the cusp. Then the spectrum of $\Delta_A$ is discrete exactly when the total flux $\int dA$ is not in $2\pi\Z$ \cite[Corollary~8.1]{GoleniaMoroianu}. With two or more cusps the flux does not decide it: the same field $dA$ has potentials with a discrete spectrum and others with a continuous part.
+
+For nested walls the literature offers two models. One is the Hopf algebra of Connes and Kreimer (\cref{sec:Birkhoff}). The other is an operad of Kaufmann, Livernet and Penner. Its elements are weighted families of arcs on a surface with boundary, and it composes them by gluing the surfaces \cite{KLP}. We construct neither a Hopf algebra of wall forests nor a map from wall data to arc families. Kim and Lee change the exponents in the denominator functions of some Kac--Moody algebras of rank two, so that they become Hilbert modular forms \cite{KimLee}. This has the outline of a completion, and we give no wall datum for it.
+
+
+\Needspace*{18\baselineskip}
+\part{The Sphere Bundle}
+\label{part:sphere}
+
+\section{The six interlocking geometries}
+\label{sec:geometries}
+
+The proofs in \cref{part:cohomology,part:coefficients} use three orthogonal coordinates: the wall degree, the cohomological obstruction and the enlargement of the coefficients. Together they give a finite combinatorial diagram. The space of the defect classes themselves is spherical: a class and its nonzero multiples vanish together, so for the question of completion only the direction of a class matters. This space is stratified by six geometric structures.
+
+\begin{definition}[The six geometries]
+\label{def:geometries}
+Associated to a defect class $\Def(\fD)\in H^{1}(G,\ML_{\fD}^{G})$ are six geometric realizations:
+\begin{itemize}[leftmargin=2em]
+\item[(G1)] \textbf{Cohomological defect geometry.} $\PP H^{1}(G,\ML_{\fD}^{G})$, the projectivization of nonzero classes; wall arrangements stratify it.
+\item[(G2)] \textbf{Decorated exterior wall geometry.} $\Sh_{\dec}^{\bullet}(\fD)$ inside $\bigwedge^{\bullet} V_{-}^{*}\otimes\mathscr{D}^{\bullet}$; the algebraic substrate.
+\item[(G3)] \textbf{Helgason / Plancherel infinite spherical geometry.} The symmetric space $X=G/K$, its boundary $\partial X = K/M$, with Helgason--Fourier transform and Plancherel weight $|c(\lambda)|^{-2}$. Sonoda--Ishikawa--Ikeda's neural ridgelet construction lives here.
+\item[(G4)] \textbf{Metaplectic phase-space geometry.} The Heisenberg / Weil / oscillator package on $\mathrm{Mp}(2,\R)$, with finite Clifford--Wigner shadows on odd-dimensional finite Hilbert spaces (Gross / Gross--Nezami--Walter).
+\item[(G5)] \textbf{Trace / spectral geometry.} The decomposition
+\[
+\Pi_{\Gamma}\colon \ML_{\fD}^{G}\longrightarrow \HHil_{\mathrm{const}}\oplus\HHil_{\mathrm{Eis}}\oplus\HHil_{\mathrm{cusp}},
+\]
+for vector-valued automorphic forms of half-integer weight. On a compact Riemann surface their trace formula is the one in \cite{ChoiTakhtajan}.
+\item[(G6)] \textbf{Observable / projection geometry.} Conic statistical-dimension visibility (Amelunxen--Lotz--\allowbreak McCoy--Tropp), weak Jacobi crossing\slash Rademacher kernels (Apolo--Bintanja--\allowbreak Castro--Liska), log-circle dyadic oscillation (Green--Sawhney), and the memory-recency spectrum (the local real-recency corollary, Section~\ref{sec:TP}).
+\end{itemize}
+\end{definition}
+
+A projection looks at a class from one side. If you see something, the class is not zero. If you see nothing, it may still be there. \Cref{thm:F} makes this precise. The example in its proof is the sum from the beginning of \cref{sec:datum}, and the group is the integers, which shift~$\ell$.
+
+\begin{theorem}{Theorem F: Spherical Projection Extension}{F}
+Let $\Pi_{j}\colon\ML_{\fD}^{G}\to E_{j}$ be $G$-equivariant linear maps. Each induces a map $\Pi_{j*}\colon H^{1}(G,\ML_{\fD}^{G})\to H^{1}(G,E_{j})$, and if $\Pi_{j*}\Def(\fD)\neq 0$ for a single $j$, then $F_{\fD}$ has no completion in $\ML_{\fD}^{G}$. The converse fails: every $\Pi_{j*}\Def(\fD)$ may vanish while $\Def(\fD)\neq 0$.
+\end{theorem}
+
+\begin{proof}
+Applying $\Pi_{j}$ to a cocycle gives a cocycle, and applying it to a coboundary gives a coboundary, so $\Pi_{j*}$ is defined and linear. If a completion exists, $\Def(\fD)=0$ by \cref{thm:C}, and then every image is zero. For the converse take $\Pi_{j}=0$, which sends every class to zero, also a nonzero one. For a datum with a nonzero class let $\Lambda=\Z$, $Q(\ell)=\ell^{2}$, $V_{-}=V$ and $\BB(\ell)=\sgn(\ell)$, with the one wall $L(\ell)=\ell$ of decoration $\sgn$. Then $F_{\fD}=\sum_{\ell\in\Z}\sgn(\ell)\,e_{\ell}$ with $e_{\ell}=q^{\ell^{2}}e^{4\pi i\ell z}$. Let $G=\Z$ act by $(F|n)(\tau,z)=q^{n^{2}}e^{4\pi inz}F(\tau,z+n\tau)$, so that $e_{\ell}|n=e_{\ell+n}$, and let $\Phi_{\fD}$ send $L\otimes[\sgn]$ to $e_{0}+e_{1}$ and $\Sh_{\dec}^{0}(\fD)$ to $0$. Then $D_{1}(F_{\fD})=-(e_{0}+e_{1})$, so $\fD$ is admissible by \cref{lem:cocycle}. Every $A\in\ML_{\fD}^{G}$ is a finite combination of the $e_{\ell}$, so the coefficients of $D_{1}(A)$ add up to $0$, while those of $D_{1}(F_{\fD})$ add up to $-2$. So $\Def(\fD)\neq 0$.
+\end{proof}
+
+So a projection can certify an obstruction and cannot rule one out. The programme of this part is to construct six such projections,
+\begin{equation}
+\Pi_{\mathrm{Helgason}},\quad \Pi_{\mathrm{metaplectic}},\quad \Pi_{\mathrm{trace}},\quad \Pi_{\mathrm{conic}},\quad \Pi_{\log\text{-}\mathrm{circle}},\quad \Pi_{\mathrm{memory}},
+\end{equation}
+one for each kind of readout in \cref{def:geometries}. For each of them equivariance is a condition to be proved, and it is not proved here. We call the collection of their targets the \emph{sphere bundle} over the defect class; the name is a figure of speech, not a claim of local triviality:
+\begin{equation}
+\boxed{\;
+\Def(\fD)\;\rightsquigarrow\;\left\{
+\begin{gathered}
+\text{Helgason boundary sphere},\ \text{metaplectic phase sphere},\\
+\text{trace spectral sphere},\ \text{conic visibility sphere},\\
+\text{log-scale circle},\ \text{memory recency axis}
+\end{gathered}
+\right\}.
+\;}
+\end{equation}
+
+\section{Conic visibility and the phase transition}
+\label{sec:conic}
+
+A positive multiple of an anomaly class is again an anomaly class, so these classes form cones in the cohomology space. Observables are random or incoherent projections, and the question of detectability is whether the projection still sees the cone.
+
+For example, let the cone $C$ be a subspace of dimension~$3$. Every projection onto $m=2$ dimensions sends some nonzero vector of $C$ to zero. A random projection onto $m=3$ dimensions sends no nonzero vector of $C$ to zero, with probability~$1$. For a general closed convex cone the \emph{statistical dimension} $\delta(C)$ takes the place of the dimension. For the vectors in $\R^{40}$ without a negative coordinate it is~$20$. Amelunxen--Lotz--McCoy--Tropp prove that conic intrinsic volumes concentrate sharply around $\delta(C)$. It follows that a random projection onto $m$ dimensions sends no nonzero vector of the cone to zero, with high probability, once $m$ exceeds $\delta(C)$ by a few multiples of $\sqrt{\delta(C)}$. We say the projection \emph{detects} the cone when its kernel meets $C$ only at~$0$.
+
+\begin{theorem}{Theorem I.2: anomaly visibility threshold}{I2}
+For an anomaly cone $C\subseteq H^{1}(G,\ML_{\fD}^{G})$ that is closed and convex in a finite-dimensional real Hilbert space, and a uniformly random subspace $L$ of dimension $m$, detection of the anomaly under the projection $\mathrm{proj}_{L}$ exhibits a phase transition near $m=\delta(C)$. Below threshold, the kernel of $\mathrm{proj}_{L}$ contains a nonzero vector of $C$ with high probability; above threshold, with high probability it does not. The width of the transition is at most of order $\sqrt{\delta(C)}$.
+\end{theorem}
+
+\begin{remark}[Why visibility differs from existence]
+A defect class can be cohomologically nonzero and statistically invisible. This happens when an observable projection $\Sigma$ averages or restricts to a low-dimensional readout. The projection-depth invariant of \cref{sec:down-spectral}, set beside the depths of \cref{def:depth}, is the right way to track this.
+\end{remark}
+
+\esrule
+
+\part{The Down Escalator}
+\label{part:down}
+
+The down escalator runs only when the obstruction vanishes. It leads from the zero class to a completed function, and from there to what can be observed, in five rungs D1 to D5. Each rung has its own type of proof. D1 and D2 are formal, D3 is imported from analysis, and D4 and D5 depend on the projection.
+
+\section{Formal rungs (cohomological)}
+\label{sec:down-formal}
+
+\textbf{D1: Vanishing class to trivializing cochain.} Given $[D(F_{\fD})]=0$ in $H^{1}(G,\ML_{\fD}^{G})$, choose any $A_{\fD}\in\ML_{\fD}^{G}$ with $D(A_{\fD})=-D(F_{\fD})$. There is one, by the definition of a coboundary. The choice is up to $H^{0}(G,\ML_{\fD}^{G})=(\ML_{\fD}^{G})^{G}$.
+
+\textbf{D2: Trivializing cochain to completed object.} Set $\widehat{F}_{\fD}:=F_{\fD}+A_{\fD}$. Then $D(\widehat{F}_{\fD})=D(F_{\fD})+D(A_{\fD})=0$, so $\widehat{F}_{\fD}|g=\widehat{F}_{\fD}$ for all $g\in G$. The set of valid choices of $A_{\fD}$ is the torsor of \cref{thm:D}. Uniqueness requires $H^{0}(G,\ML_{\fD}^{G})=0$ or a normalization condition (minimal spectral norm, growth bound, Plancherel normalization).
+
+\section{Analytic-import rungs}
+\label{sec:down-analytic}
+
+\textbf{D3: Completion to analytic face.} So far $A_{\fD}$ is an abstract cochain. It admits a face decomposition
+\begin{equation}
+A_{\fD} \;\in\; \spn_{G}\Phi_{\fD}\!\left(\Sh_{\dec}^{\bullet}(\fD)\right) \;=\; \ML_{\fD}^{G},
+\end{equation}
+which writes it as a combination of translates of explicit kernels:
+\begin{equation}
+\renewcommand{\arraystretch}{1.2}\setlength{\arraycolsep}{3pt}\footnotesize
+\begin{array}{c|c|c}
+\text{decoration} & \text{realization} & \text{import} \\
+\hline
+\Lam & \text{Bessel--Voronoi sum} & \text{Voronoi summation \cite{FitchTwoApparatuses}} \\
+\App & \text{Mordell integral} & \text{Zwegers \cite{Zwegers}} \\
+\tfrac{1}{2} & \text{Eichler integral} & \text{\cite{FitchCM}; cohomology: Knopp--Mawi \cite{KnoppMawi2010}, Raji \cite{Raji2009}} \\
+\sgn & \text{quantum modular cocycle} & \text{Bringmann--Nazaroglu \cite{BringmannNazaroglu}; rank two: \cite{BKM}} \\
+\indef & \text{generalized error fn., depth $|I|$} & \text{Zwegers \cite{Zwegers}; \cite{ABMPerror}; Nazaroglu \cite{Nazaroglu}} \\
+\trce/\rep & \text{trace term, $\rho$-slash component} & \text{no theorem; Selberg trace formula proposed} \\
+\dft & \text{Wilson-loop / defect insertion} & \text{no theorem; proposed} \\
+\end{array}
+\end{equation}
+For the first five rows the realization is a theorem of the literature. \Cref{thm:B} lists these theorems with their hypotheses. We do not reprove them. We identify them as faces of one construction. For the last two rows there is no such theorem (see the paragraphs after \cref{thm:B}).
+
+\section{Spectral and observable rungs}
+\label{sec:down-spectral}
+
+\textbf{D4: Analytic face to spectral projection.} When $\widehat{F}_{\fD}$ lives in an automorphic Hilbert / distribution space, the Langlands spectral decomposition splits it into a constant, an Eisenstein and a cuspidal part:
+\begin{equation}
+\Pi_{\Gamma}\widehat{F}_{\fD} \;=\; F_{\mathrm{const}} \,+\, F_{\mathrm{Eis}} \,+\, F_{\mathrm{cusp}}.
+\end{equation}
+For non-$L^{2}$ objects, mock objects with growth, or boundary quantum functions, $\Pi_{\Gamma}$ requires regularization, continuous-spectrum subtraction, or distributional theory. The trace formula in \cite{ChoiTakhtajan} covers vector-valued forms of half-integer weight, but only on a compact surface, where there is no continuous spectrum.
+
+\textbf{D5: Spectrum to observable.} An observable $\Sigma$ reads something off the projected object. Each choice of $\Sigma$ produces a final readout:
+\begin{equation}
+\Sigma\Pi_{\Gamma}\widehat{F}_{\fD}\;\in\; \begin{cases}
+\text{radial / quantum modular boundary limit} & (\Sigma_{\partial}) \\[0.2em]
+\text{trace-formula average} & (\Sigma_{\trce}) \\[0.2em]
+\text{Maass statistical / murmuration density} & (\Sigma_{\mathrm{arith}},\Sigma_{\mathrm{murm}}) \\[0.2em]
+\text{log-circle dyadic asymptotic} & (\Sigma_{\log\text{-}\mathrm{circle}}) \\[0.2em]
+\text{shadow-token / recency spectral observable} & (\Sigma_{\mathrm{memory}}) \\[0.2em]
+\text{conic visibility threshold} & (\Sigma_{\mathrm{conic}}) \\[0.2em]
+\text{weak Jacobi crossing / heavy asymptotic} & (\Sigma_{\mathrm{Jac}})
+\end{cases}
+\end{equation}
+The observable may lose information, because it averages, restricts, regularizes, or projects to a low-dimensional readout. So we need a third depth, for what is still visible after $\Sigma$. This is the \emph{projection-depth invariant}
+\begin{equation}
+\operatorname{depth}_{\Sigma}(c)
+\;=\;
+\max\!\left\{\,j\,:\,\Sigma\,\Pi_{\Gamma}\,\Phi_{\fD}^{j}\,\Pl_{j,\fD}^{\dec}\!\left(\LL_{\fD}^{k-j}c\right)\neq 0\,\right\}.
+\end{equation}
+For linear $\Sigma$ and $\Pi_{\Gamma}$ this is at most $\operatorname{depth}_{\an}(c)$, since a term killed by $\Phi_{\fD}^{j}$ stays killed. Some loss of information under $\Sigma$ is to be expected, because an observable averages or restricts.
+
+\section{The five restrictions}
+\label{sec:restrictions}
+
+The proof obligations of \cref{part:cohomology,part:coefficients} show five places where the theorem is conditional.
+
+\begin{enumerate}[leftmargin=2em,label=(R\arabic*)]
+\item \textbf{Admissibility.} $D_{g}(F_{\fD})\in\ML_{\fD}^{G}$ for all $g\in G$. If the defect leaves the chosen module, the datum is not admissible relative to it. Then declare obstruction or enlarge the module.
+
+\item \textbf{Coefficient stability.} $H^{1}(G,\ML)$ requires $\ML$ to be a $G$-module. Always pass to $\ML^{G}=\spn_{G}\ML$ unless $G$-stability is already known.
+
+\item \textbf{Face existence.} $\Phi_{\fD}$ is constructed one face at a time and is defined only for decorations admitting an analytic realization. To add a new wall type you have to prove a new face theorem. For $\trce$, $\rep$ and $\dft$ this has not been done (\cref{thm:B}).
+
+\item \textbf{Lowering coherence.} The lowering tower $\LL_{\fD}$ is in general a filtered tower, not a chain complex. Calling $\LL_{\fD}$ a differential and writing $H^{p}(G,\operatorname{gr}^{q}\ML)$ as a spectral-sequence $E_{1}$-page requires $\LL_{\fD}^{2}=0$. Use the spectral-sequence language only in coherent square-zero cases.
+
+\item \textbf{Projection domain.} $\Pi_{\Gamma}$ and $\Sigma$ require the appropriate function space or regularization for their domain. Maass $L^{2}$ expansions, trace-formula distributions, boundary quantum modular functions, and memory-recency kernels do not live in the same ambient space. We say ``projection'' for all of them, but each needs its own tools.
+\end{enumerate}
+
+\esrule
+
+\part{The Real-Recency Corollary}
+\label{part:TP}
+
+\section{Total positivity on the recency line}
+\label{sec:TP}
+
+This part treats one special case: functions of the recency alone, with a scalar kernel. In the variable $t=\log y$ the kernel is $\bigl(2\cosh\frac{t-s}{2}\bigr)^{-k}$, and on a bounded interval it gives an integral operator with a list of eigenvalues. For $k=3/2$ and the interval $[0,3]$ the first three are $0.861$, $0.172$ and $0.024$, and their eigenfunctions change sign $0$, $1$ and $2$ times. \Cref{cor:TP} says that this holds for every $k>0$ and every bounded interval: the eigenvalues are positive and all different, and the $n$-th eigenfunction, counted from~$0$, has $n$ sign changes.
+
+This is a theorem about the real line, the slice that corresponds to the memory axis. It is not the global classification. The proof below is self-contained, and it does not use \cref{thm:C}.
+
+\subsection{The kernel}
+
+Fix $k>0$, an interval $I=[a,b]\subset\R$, and $\alpha\in\R$. The weight $e^{-\alpha s}$ deforms the measure on~$I$, and $\alpha=0$ is the ordinary length. Define the measure-deformed sech kernel by
+\begin{equation}
+(T_{\alpha}f)(t) \;=\; \int_{a}^{b}\!\left(2\cosh\frac{t-s}{2}\right)^{\!\!-k}\!f(s)\,e^{-\alpha s}\,ds
+\end{equation}
+on $L^{2}(I,e^{-\alpha t}\,dt)$. The unitary $U_{\alpha}f(t)=e^{-\alpha t/2}f(t)$ conjugates $T_{\alpha}$ to an integral operator $S_{\alpha}$ on $L^{2}(I,dt)$ with kernel
+\begin{equation}
+K_{k,\alpha}(t,s) \;=\; e^{-\alpha(t+s)/2}\!\left(2\cosh\frac{t-s}{2}\right)^{\!\!-k}.
+\end{equation}
+So $T_{\alpha}$ and $S_{\alpha}$ have the same eigenvalues.
+
+\subsection{Schoenberg: the sech kernel is in $\mathrm{PF}_{\infty}$}
+
+An integrable function $\varphi\neq0$ on the line is in $\mathrm{PF}_{\infty}$, the class of P\'olya frequency functions, if all determinants $\det[\varphi(t_{i}-s_{j})]$ with $t_{1}<\cdots<t_{n}$ and $s_{1}<\cdots<s_{n}$ are nonnegative. Let $\varphi_{k}(x):=(2\cosh(x/2))^{-k}$. For example, with $k=3/2$ and the points $0$ and $1$ for both the $t_{i}$ and the $s_{j}$, the determinant is $\varphi_{k}(0)^{2}-\varphi_{k}(1)^{2}=0.125-0.087=0.038$.
+
+By the substitution $u=e^{t}$,
+\begin{equation}
+\begin{aligned}
+\mathcal{L}\varphi_{k}(z) \;&=\; \int_{-\infty}^{\infty}\!e^{zt}\varphi_{k}(t)\,dt \;=\; \int_{0}^{\infty}\!u^{z+k/2-1}(1+u)^{-k}\,du\\
+&=\; B\!\left(\tfrac{k}{2}+z,\tfrac{k}{2}-z\right) \;=\; \frac{\Gamma(\tfrac{k}{2}+z)\,\Gamma(\tfrac{k}{2}-z)}{\Gamma(k)},
+\end{aligned}
+\end{equation}
+valid for $|\Re z|<k/2$. Hence
+\begin{equation}
+\frac{1}{\mathcal{L}\varphi_{k}(z)} \;=\; \frac{\Gamma(k)}{\Gamma(\tfrac{k}{2}+z)\,\Gamma(\tfrac{k}{2}-z)}
+\end{equation}
+is entire of Laguerre--P\'olya type, with all zeros real, located at $z=-\tfrac{k}{2}-n$ and $z=\tfrac{k}{2}+n$ for $n\in\Z_{\geq 0}$. By Schoenberg's characterization \cite{Schoenberg1951}, $\varphi_{k}\in\mathrm{PF}_{\infty}$, so all the determinants below are nonnegative. They are in fact positive, and this has a direct proof. The translation kernel $\varphi_{k}(t-s)$ is \emph{strictly totally positive}: for all $n\geq 1$ and all ordered $t_{1}<\cdots<t_{n}$, $s_{1}<\cdots<s_{n}$,
+\begin{equation}
+\det\!\left[\varphi_{k}(t_{i}-s_{j})\right]_{i,j=1}^{n} \;>\; 0.
+\end{equation}
+To see this, put $x=e^{t}$ and $y=e^{s}$. Then $\varphi_{k}(t-s)=(xy)^{k/2}(x+y)^{-k}$, and the positive factors $x_{i}^{k/2}$, $y_{j}^{k/2}$ come out of the determinant. Since $(x+y)^{-k}=\Gamma(k)^{-1}\int_{0}^{\infty}u^{k-1}e^{-ux}e^{-uy}\,du$, the Cauchy--Binet (Andr\'eief) identity gives
+\[
+\det\!\left[(x_{i}+y_{j})^{-k}\right] \;=\; \Gamma(k)^{-n}\!\int_{0<u_{1}<\cdots<u_{n}}\ \prod_{a}u_{a}^{k-1}\,\det\!\left[e^{-u_{a}x_{i}}\right]\det\!\left[e^{-u_{a}y_{j}}\right]du.
+\]
+For distinct ordered arguments both determinants are nonzero with the same sign $(-1)^{n(n-1)/2}$, so the integrand is positive.
+
+\subsection{The $\alpha$-deformation preserves strict total positivity}
+
+The kernel $K_{k,\alpha}(t,s)=e^{-\alpha t/2}\varphi_{k}(t-s)e^{-\alpha s/2}$ satisfies
+\begin{equation}
+\det[K_{k,\alpha}(t_{i},s_{j})] \;=\; \biggl(\prod_{i=1}^{n}e^{-\alpha t_{i}/2}\biggr)\biggl(\prod_{j=1}^{n}e^{-\alpha s_{j}/2}\biggr)\det[\varphi_{k}(t_{i}-s_{j})] \;>\; 0,
+\end{equation}
+since the exponential prefactors are positive. So $K_{k,\alpha}$ is strictly totally positive for every $\alpha\in\R$.
+
+\subsection{Positivity of the operator}
+
+The Fourier transform of $\varphi_{k}$ is, up to normalization,
+\begin{equation}
+\widehat{\varphi_{k}}(\xis) \;=\; \frac{|\Gamma(k/2+i\xis)|^{2}}{\Gamma(k)} \;>\; 0\quad\text{for all }\xis\in\R.
+\end{equation}
+Hence for $f\in L^{2}(I)$ extended by zero,
+\begin{equation}
+\langle S_{0}f,f\rangle \;=\; \frac{1}{2\pi}\int_{\R}\widehat{\varphi_{k}}(\xis)\,|\widehat{f}(\xis)|^{2}\,d\xis \;>\; 0\quad\text{for }f\neq 0,
+\end{equation}
+and $\langle S_{\alpha}f,f\rangle = \langle S_{0}(p_{\alpha}f),p_{\alpha}f\rangle>0$ where $p_{\alpha}(t)=e^{-\alpha t/2}>0$. So $S_{\alpha}>0$ as a compact self-adjoint operator on $L^{2}(I)$, and all nonzero eigenvalues are positive.
+
+\subsection{Gantmacher--Krein: simple ordered eigenvalues}
+
+\begin{corollary}[Corollary I: real-recency hierarchy]
+\label{cor:TP}
+For every $k>0$, every interval $I=[a,b]$, and every $\alpha\in\R$, the operator $T_{\alpha}$ on $L^{2}(I,e^{-\alpha t}dt)$ has eigenvalues $\sigma_{n}(\alpha)$ satisfying
+\begin{equation}
+\boxed{\;\sigma_{0}(\alpha)\,>\,\sigma_{1}(\alpha)\,>\,\sigma_{2}(\alpha)\,>\,\cdots\,>\,0,\;}
+\end{equation}
+all simple, and the $n$-th eigenfunction has exactly $n$ sign changes on $I$. Consequently, for every $\lambda>0$, the fidelity ratios
+\begin{equation}
+F_{n}(\alpha) \;:=\; \frac{\sigma_{n}(\alpha)}{\sigma_{n}(\alpha)+\lambda}
+\end{equation}
+satisfy $F_{0}(\alpha)>F_{1}(\alpha)>F_{2}(\alpha)>\cdots$.
+\end{corollary}
+
+\begin{proof}[Proof spine]
+Strict total positivity of $K_{k,\alpha}$ implies that all compound kernels
+\begin{equation}
+K_{k,\alpha}^{[n]}(t_{1},\ldots,t_{n};s_{1},\ldots,s_{n}) \;=\; \det[K_{k,\alpha}(t_{i},s_{j})]_{i,j=1}^{n}
+\end{equation}
+are strictly positive on the ordered simplex. The $n$-th exterior power $\bigwedge^{n}S_{\alpha}$ is therefore a positivity-improving compact operator on the simplex, and by Jentzsch--Perron--Frobenius its spectral radius is a simple positive eigenvalue. The eigenvalues of $\bigwedge^{n}S_{\alpha}$ are products $\sigma_{i_{1}}(\alpha)\cdots\sigma_{i_{n}}(\alpha)$ for $i_{1}<\cdots<i_{n}$; the largest is $\sigma_{0}(\alpha)\cdots\sigma_{n-1}(\alpha)$. Simplicity of the spectral radius for every compound forces simplicity of every $\sigma_{n}(\alpha)$ individually: if $\sigma_{n-1}(\alpha)=\sigma_{n}(\alpha)$, the largest product would occur twice. Combined with positive-definiteness from the previous subsection and the nonincreasing ordering, this gives strict $\sigma_{0}>\sigma_{1}>\cdots>0$. The $n$-sign-change property is the classical Gantmacher--Krein consequence \cite{GantmacherKrein2002} of strict total positivity. The fidelity statement follows because $x\mapsto x/(x+\lambda)$ is strictly increasing on $x>0$.
+\end{proof}
+
+\begin{remark}[What this corollary does and does not prove]
+\label{rem:TP}
+The Neumann cosines of $L^{2}(I,dt)$ do not diagonalize $S_{\alpha}$ for any $\alpha$. For $\alpha\neq 0$ the kernel $K_{k,\alpha}$ is not translation-invariant. At $\alpha=0$ it is, but truncating a convolution to a finite interval already couples different cosines. The hierarchy does not need such a basis, because it follows from strict total positivity alone. The number of sign changes is the proper invariant. The cosines are only one choice of coordinates, and the oscillation count does not depend on such a choice.
+\end{remark}
+
+\esrule
+
+\Needspace*{18\baselineskip}
+\part{The Inverse Shadow Problem}
+\label{part:inverse}
+
+\section{The inverse problem}
+\label{sec:inverse}
+
+So far we started with a datum and computed its class. The inverse problem goes the other way: given a defect class $\alpha$, classify the broken-lattice data realizing it.
+
+\begin{definition}[Inverse shadow]
+\label{def:inverse}
+For a $G$-module $\ML$ and a class $\alpha\in H^{1}(G,\ML)$, define
+\begin{equation}
+\boxed{\;
+\operatorname{InvShadow}(\alpha) \;:=\; \bigl\{\,\fD\,:\,\fD\text{ is admissible relative to }\ML\text{ and }[D(F_{\fD})]=\alpha\,\bigr\}.
+\;}
+\end{equation}
+\end{definition}
+
+For example, take the translations by~$\Z$, the module of constants and the class of $F(x)=x$. The functions with the same class are exactly $x+p(x)$ with $p$ of period~$1$.
+
+In general this is the constructive classification problem dual to the up direction. The forward direction asks: given a broken object, what is its defect class? The inverse direction asks: given a defect class, which decorated wall arrangements realize it?
+
+\begin{remark}[Three discriminating tests]
+The inverse problem suggests three computational tests. Each says that one kind of equality does not force another:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Same ambient shadow $\not\Rightarrow$ same anomaly.} Two data $\fD,\fD'$ with $S_{\fD}=S_{\fD'}$ may produce inequivalent defect classes if their decorations differ.
+\item \emph{Same Orlik--Solomon algebra $\not\Rightarrow$ same analytic shadow.} The Orlik--Solomon algebra of an arrangement depends only on which walls are linearly dependent \cite{OrlikSolomon}. Two data with the same dependencies and different decorations have the same algebra, and they may have different realizations $\Phi_{\fD}$.
+\item \emph{$\operatorname{adepth}(\fD)=d_{\mathrm{eff}}(\fD)\not\Rightarrow \operatorname{depth}_{\mathrm{comp}}(\fD)=d_{\mathrm{eff}}(\fD)$.} Here $\operatorname{adepth}(\fD)$ is the support depth, the largest $j$ with $\Sh_{\amb}^{j}(\fD)\neq0$, which is always $d_{\mathrm{eff}}(\fD)$. Support depth, analytic depth, and completion depth are different invariants, and the inverse problem distinguishes them via minimal counterexamples.
+\end{itemize}
+A computational program, a ``conjecture engine'', can enumerate decorated wall data, compute their defect classes, and search for data that realize a prescribed class. The classical cases (Ramanujan's third-order $f(q)$, the partition mock theta, Andrews' fifth-order family) are the smallest landmarks to check it against.
+\end{remark}
+
+\esrule
+
+\Needspace*{18\baselineskip}
+\part{Proof Status}
+\label{part:status}
+
+\section{The ledger}
+\label{sec:ledger}
+
+The table lists our results and those from the literature (\emph{imported}), with their conditions. The types of proof are formal cohomological, analytic-import, and projection-dependent.
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}}
+\toprule
+\textbf{Statement} & \textbf{Status} & \textbf{Restriction} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Theorem A: support functor $\Sh_{\amb}^{\bullet}=\bigwedge^{\bullet}S_{\fD}$ & Proved formally & Finite wall data; ind/pro for infinite \\
+Theorem B: face-by-face realization $\Phi_{\fD}$ & Imported for $\Lam$, $\App$, $\sgn$, $\indef$; proved in \cite{FitchCM} for $\tfrac{1}{2}$ & Hypotheses of each theorem; none for $\trce$, $\rep$, $\dft$ \\
+Theorem C: defect obstruction class & Proved formally & $\ML^{G}$ stable; admissibility \\
+Theorem C: completion iff $[D]=0$ & Proved formally & Relative to chosen module \\
+Theorem D: completion torsor over $H^{0}$ & Proved formally & --- \\
+Theorem E: filtered depth & Proved formally & Filtration by wall degree \\
+Theorem F: spherical projection extension & Proved formally & Equivariant $\Pi$; the six named ones are a programme \\
+Theorem G: enlargement functoriality & Proved & Inclusions of $G$-modules; (iii) cuspidal shadow \\
+Theorem H: Birkhoff completion & Proved; recursion imported & Commutative Rota--Baxter; $G$ commutes with $R$ \\
+\midrule
+Higher-depth D3 face (vector-valued mock) & Imported theorem & BPS/DT admissibility (Alexandrov et al.) \\
+D3 two-instanton down-ladder cancellation & Imported theorem & Two-instanton, large-volume \\
+Weak Jacobi crossing/Rademacher face & Imported asymptotic theorem & Sparse polar/light states \\
+Finite metaplectic rank face & Imported theorem & Finite fields, odd char., stable range (Gross--Nezami--Walter) \\
+Manin--Marcolli boundary face & Imported framework & Pseudo-measures, $K_{0}(\BB_{\partial})$ \\
+Connes--Marcolli cooling morphism & Imported framework & QSM, KMS, type-III\,$\to$\,type-I${}_{\infty}$ \\
+Cornelissen--Marcolli spectral triple & Imported theorem & Schottky group, Patterson--Sullivan \\
+Connes--Kreimer Birkhoff factorization & Imported theorem & Connected graded Hopf, Rota--Baxter \\
+Sonoda--Ishikawa--Ikeda neural ridgelet & Imported theorem & Noncompact symmetric space $G/K$ \\
+Selberg trace formula (derived by Choi--Takhtajan) & Imported theorem & Compact Riemann surface, unitary rep., half-int.\ wt. \\
+Amelunxen--Lotz--McCoy--Tropp visibility & Imported theorem & Closed convex cone, uniformly random subspace \\
+\midrule
+Liouville normal form $V_{0}=(k-1)^{2}/4$ & Proved (sym.\ verified) & --- \\
+Roelcke--Bridge $V_{0}+\lambda_{0}=1/4$ & Proved (sym.\ verified) & --- \\
+Kernel $K_{k,\alpha}$ strictly totally positive & Proved (Laplace + Cauchy--Binet) & $k>0$, all real $\alpha$ \\
+Real-recency strict hierarchy & Proved (Cor.~\ref{cor:TP}) & Real interval, scalar kernel \\
+$n$-th eigenfunction has $n$ sign changes & Proved (Gantmacher--Krein) & Real interval, scalar kernel \\
+\end{longtable}}
+
+So some rungs are formal cohomology, some are analytic existence theorems imported from the literature, and some are conditional on the domain of a projection. No single style of proof covers them all. The theorem holds because each rung's restriction is satisfied in its own setting.
+
+\esrule
+
+\part{Coda: The Dilemma}
+\label{part:coda}
+
+\section{Completion is relative}
+\label{sec:relative}
+
+\Cref{thm:C,thm:D,thm:G} are relative to a coefficient module. Theorem~\ref{thm:C} says that a completion exists in $\ML_{\fD}^{G}$ if and only if $\Def(\fD)=0$. If the class is nonzero, one option is to declare the datum obstructed. The other option, made rigorous by \cref{thm:G}, is to enlarge the module:
+\begin{equation}
+\ML_{\fD}^{G}\;\hookrightarrow\;\NN_{\fD}^{G},\qquad H^{1}(G,\ML)\to H^{1}(G,\NN),\qquad [D(F_{\fD})]_{\NN}\text{ may vanish.}
+\end{equation}
+This is what mock completion does historically: an object obstructed among holomorphic functions of moderate growth is completed by adding one non-holomorphic function, its Eichler integral. The settings of \cref{def:hierarchy} continue in the same way, with pseudo-measures, noncommutative algebras, spectral data and stable coefficients.
+
+\section{The structural fact}
+\label{sec:fact}
+
+\begin{principle}[The play does not end]
+\label{prin:never-end}
+For any datum $\fD$, the question ``is $F_{\fD}$ completable?'' has no module-independent answer. Relative to any module $\ML$ for which $\fD$ is admissible, the answer is ``yes, in some $\NN\supseteq\ML$ at most one dimension larger'' (\cref{thm:G}(ii)). This does not say that $\NN$, or an analytic realization of its new element, is found among the settings of \cref{def:hierarchy}. Each realized enlargement opens new faces on the down-escalator and new observables.
+\end{principle}
+
+So the play does not end: after each module there is a larger one. This may look like a defeat, but we read it the other way. The cohomological formulation shows \emph{which} class survives in \emph{which} module, and what enlargement is needed to kill it. That completion depends on the module is the content of the theory.
+
+\section{The mock ending, completed}
+\label{sec:mock-completed}
+
+Now back to the play. It shows a board, a figure, a sea, a shadow, a multiplication of boards, and a walk toward the sea. In the picture of this paper that is the holomorphic part, the part that one sees. Its non-holomorphic companion is this paper: the cocycle $D(F_{\fD})$, the class $[D(F_{\fD})]\in H^{1}(G,\ML_{\fD}^{G})$, the torsor of completions, the seven coefficient settings, the sphere bundle of projections, and the corollary on the real recency line.
+
+Together they form the completed object
+\begin{equation}
+\widehat{F}_{\mathrm{play}} \;=\; F_{\mathrm{play}} \,+\, A_{\mathrm{play}},
+\end{equation}
+in which $F_{\mathrm{play}}$ is the play as it was staged and $A_{\mathrm{play}}$ is its trivializing cochain, the non-holomorphic completion. The completed object is invariant under the symmetry $G$ of the broader play. The part that one sees is mock, and the part that one does not see carries the resolution of the obstruction.
+
+The question of the play, \emph{is this really the end?}, has no answer outside a module. Inside one, the class decides it, and one step up it can always be answered yes. The next module up is in the next paper.
+
+\section*{Closing: forward, not converse}
+
+This paper goes forward in three ways. Up means to extract the obstruction, down to realize the completion at the faces, and sideways to enlarge the module. The converse question is whether some natural final module exists in which all classes vanish. We do not claim that there is one, and the theorem does not say so. The theorem says that the obstruction is computable and the completion is constructable, both relative to a chosen module.
+
+The play continues, and the next module is open. The board stays by the sea, where it was set down.
+
+\esrule
+
+\begin{center}
+\itshape
+\small
+For the present movement, the orchestra rests.\\
+The conductor lowers the baton.\\
+The score remains on the stand.
+\end{center}
+
+\bigskip
+
+\section*{The use of AI}
+
+Large language models were used in the work on this paper. In December 2026 Anthropic's Claude,
+through Claude Code, reviewed this paper and corrected what the review showed to be wrong. It
+also proved in Lean the statements that the README file in \texttt{lean/MockEnding}, in the
+repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, lists as proved. On 25~December 2026, at my request, it rewrote the
+text to make it simpler to read. Responsibility for the content, and for any error that remains,
+is mine.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Schoenberg1951}
+I.~J.~Schoenberg, \emph{On P\'olya frequency functions, I. The totally positive functions and their Laplace transforms}, J.\ Anal.\ Math.\ \textbf{1} (1951), 331--374.
+
+\bibitem{GantmacherKrein2002}
+F.~P.~Gantmacher and M.~G.~Krein, \emph{Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems}, AMS Chelsea Publishing, 2002 (rev.\ ed.).
+
+\bibitem{Zwegers}
+S.~P.~Zwegers, \emph{Mock theta functions}, PhD thesis, Universiteit Utrecht, 2002.
+
+\bibitem{BruinierFunke2004}
+J.~H.~Bruinier and J.~Funke, \emph{On two geometric theta lifts}, Duke Math.\ J.\ \textbf{125} (2004), 45--90.
+
+\bibitem{KnoppMawi2010}
+M.~Knopp and H.~Mawi, \emph{Eichler cohomology theorem for automorphic forms of small weights}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{138} (2010), 395--404.
+
+\bibitem{Raji2009}
+W.~Raji, \emph{Eichler cohomology of generalized modular forms of real weights}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), 383--392; corrigendum \textbf{143} (2015), 1363--1364.
+
+\bibitem{Neururer2018}
+M.~Neururer, \emph{Eichler cohomology in general weights using spectral theory}, Ramanujan J.\ \textbf{41} (2016), 437--463.
+
+\bibitem{BKM}
+K.~Bringmann, J.~Kaszian, A.~Milas, \emph{Higher depth quantum modular forms, multiple Eichler integrals, and $\mathfrak{sl}_{3}$ false theta functions}, Res.\ Math.\ Sci.\ \textbf{6} (2019), 20.
+
+\bibitem{Males}
+J.~Males, \emph{A short note on higher Mordell integrals}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{34} (2022), no.~2, 563--573.
+
+\bibitem{ABMP}
+S.~Alexandrov, S.~Banerjee, J.~Manschot, B.~Pioline, \emph{Multiple D3-instantons and mock modular forms I, II}, Comm.\ Math.\ Phys.\ \textbf{353} (2017), 379--411; \textbf{359} (2018), 297--346.
+
+\bibitem{ABMPerror}
+S.~Alexandrov, S.~Banerjee, J.~Manschot, B.~Pioline, \emph{Indefinite theta series and generalized error functions}, Selecta Math.\ \textbf{24} (2018), 3927--3972.
+
+\bibitem{ABCL}
+L.~Apolo, S.~Bintanja, A.~Castro, D.~Liska, \emph{The light we can see: Extracting black holes from weak Jacobi forms}, J.\ High Energy Phys.\ \textbf{10} (2024), 068, arXiv:2407.06260.
+
+\bibitem{Gross}
+D.~Gross, \emph{Hudson's theorem for finite-dimensional quantum systems}, J.\ Math.\ Phys.\ \textbf{47} (2006), 122107.
+
+\bibitem{GNW}
+D.~Gross, S.~Nezami, M.~Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Comm.\ Math.\ Phys.\ \textbf{385} (2021), 1325--1393.
+
+\bibitem{ChoiTakhtajan}
+C.~Choi, L.~A.~Takhtajan, \emph{Supersymmetry and trace formulas II. Selberg trace formula}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{30} (2026), 871--916, arXiv:2306.13636.
+
+\bibitem{Selberg1956}
+A.~Selberg, \emph{Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series}, J.\ Indian Math.\ Soc.\ \textbf{20} (1956), 47--87.
+
+\bibitem{Hejhal1976}
+D.~A.~Hejhal, \emph{The Selberg Trace Formula for $\mathrm{PSL}(2,\R)$, Vol.~I}, Lecture Notes in Math.\ \textbf{548}, Springer, 1976.
+
+\bibitem{FitchCM}
+J.~Z.~Fitch, \emph{Ramanujan's Completion Machine: Decorated Shadows, Spectral Anomalies, and Memory as Boundary Completion}, independent technical report, 2026.
+
+\bibitem{FitchTwoApparatuses}
+J.~Z.~Fitch, \emph{Two Apparatuses Stop Just Short}, independent technical report, 2026.
+
+\bibitem{BringmannNazaroglu}
+K.~Bringmann, C.~Nazaroglu, \emph{A framework for modular properties of false theta functions}, Res.\ Math.\ Sci.\ \textbf{6} (2019), Paper No.~30, arXiv:1904.05377.
+
+\bibitem{Nazaroglu}
+C.~Nazaroglu, \emph{$r$-tuple error functions and indefinite theta series of higher-depth}, Commun.\ Number Theory Phys.\ \textbf{12} (2018), 581--608, arXiv:1609.01224.
+
+\bibitem{ALMT}
+D.~Amelunxen, M.~Lotz, M.~B.~McCoy, J.~A.~Tropp, \emph{Living on the edge: phase transitions in convex programs with random data}, Inf.\ Inference \textbf{3} (2014), 224--294.
+
+\bibitem{GreenSawhney}
+B.~Green, M.~Sawhney, \emph{The proportion of permutations fixing a $k$-set}, preprint, 2026, arXiv:2604.28116.
+
+\bibitem{ManinMarcolliShadows}
+Yu.\,I.\ Manin, M.~Marcolli, \emph{Modular shadows and the L\'evy--Mellin $\infty$-adic transform}, in: Modular Forms on Schiermonnikoog (Cambridge UP, 2008), 189--238.
+
+\bibitem{ConnesMarcolliBook}
+A.~Connes, M.~Marcolli, \emph{Noncommutative Geometry, Quantum Fields, and Motives}, AMS Colloquium Publications \textbf{55}, 2008.
+
+\bibitem{BostConnes}
+J.-B.~Bost, A.~Connes, \emph{Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory}, Selecta Math.\ \textbf{1} (1995), 411--457.
+
+\bibitem{ConnesMarcolliQLattices}
+A.~Connes, M.~Marcolli, \emph{From physics to number theory via noncommutative geometry}, in: Frontiers in Number Theory, Physics, and Geometry~I, Springer, 2006, 269--347, arXiv:math/0404128.
+
+\bibitem{LLN}
+M.~Laca, N.~S.~Larsen, S.~Neshveyev, \emph{Phase transition in the Connes--Marcolli $\mathrm{GL}_{2}$-system}, J.\ Noncommut.\ Geom.\ \textbf{1} (2007), 397--430, arXiv:math/0609315.
+
+\bibitem{CCM}
+A.~Connes, C.~Consani, M.~Marcolli, \emph{Noncommutative geometry and motives: the thermodynamics of endomotives}, Adv.\ Math.\ \textbf{214} (2007), 761--831.
+
+\bibitem{ConnesKreimer}
+A.~Connes, D.~Kreimer, \emph{Renormalization in quantum field theory and the Riemann--Hilbert problem I, II}, Comm.\ Math.\ Phys.\ \textbf{210} (2000), 249--273; \textbf{216} (2001), 215--241.
+
+\bibitem{EFGK}
+K.~Ebrahimi-Fard, L.~Guo, D.~Kreimer, \emph{Spitzer's identity and the algebraic Birkhoff decomposition in pQFT}, J.\ Phys.\ A \textbf{37} (2004), 11037--11052.
+
+\bibitem{HirzebruchZagier}
+F.~Hirzebruch, D.~Zagier, \emph{Intersection numbers of curves on Hilbert modular surfaces and modular forms of Nebentypus}, Invent.\ Math.\ \textbf{36} (1976), 57--113.
+
+\bibitem{CornelissenMarcolli}
+G.~Cornelissen, M.~Marcolli, \emph{Zeta functions that hear the shape of a Riemann surface}, J.\ Geom.\ Phys.\ \textbf{58} (2008), 619--632.
+
+\bibitem{MarcolliPanangaden}
+M.~Marcolli, J.~Panangaden, \emph{Quantum statistical mechanics and the boundary of modular curves}, J.\ Math.\ Phys.\ \textbf{65} (2024), no.~4, 042104, arXiv:2006.16897.
+
+\bibitem{MarcolliMathai}
+M.~Marcolli, V.~Mathai, \emph{Twisted index theory on good orbifolds II: fractional quantum numbers}, Comm.\ Math.\ Phys.\ \textbf{217} (2001), 55--87.
+
+\bibitem{MarcolliPort}
+M.~Marcolli, A.~Port, \emph{Graph grammars, insertion Lie algebras, and quantum field theory}, Math.\ Comput.\ Sci.\ \textbf{9} (2015), 391--408.
+
+\bibitem{ManinMarcolliF1}
+Yu.\,I.\ Manin, M.~Marcolli, \emph{Homotopy types and geometries below $\operatorname{Spec}\,\Z$}, in: Dynamics: Topology and Numbers, Contemp.\ Math., Amer.\ Math.\ Soc., 2020, 27--56.
+
+\bibitem{GoleniaMoroianu}
+S.~Gol\'enia, S.~Moroianu, \emph{Spectral analysis of magnetic Laplacians on conformally cusp manifolds}, Ann.\ Henri Poincar\'e \textbf{9} (2008), 131--179.
+
+\bibitem{KLP}
+R.~M.~Kaufmann, M.~Livernet, R.~C.~Penner, \emph{Arc operads and arc algebras}, Geom.\ Topol.\ \textbf{7} (2003), 511--568.
+
+\bibitem{KimLee}
+H.~H.~Kim, K.-H.~Lee, \emph{Rank 2 symmetric hyperbolic Kac--Moody algebras and Hilbert modular forms}, J.\ Algebra \textbf{407} (2014), 81--104.
+
+\bibitem{OrlikSolomon}
+P.~Orlik, L.~Solomon, \emph{Combinatorics and topology of complements of hyperplanes}, Invent.\ Math.\ \textbf{56} (1980), 167--189.
+
+\bibitem{Sonoda}
+S.~Sonoda, I.~Ishikawa, M.~Ikeda, \emph{Fully-connected network on noncompact symmetric space and ridgelet transform based on Helgason--Fourier analysis}, ICML 2022, arXiv:2203.01631.
+
+\bibitem{Schempp1986}
+W.~Schempp, \emph{Harmonic Analysis on the Heisenberg Nilpotent Lie Group, with Applications to Signal Theory}, Pitman Research Notes in Mathematics 147, Longman Scientific \& Technical, 1986.
+
+\bibitem{Schempp1992}
+W.~Schempp, \emph{Quantum holography and neurocomputer architectures}, J.\ Math.\ Imag.\ Vis.\ \textbf{2} (1992), 279--326.
+
+\end{thebibliography}
+
+\end{document}
