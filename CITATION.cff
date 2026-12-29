@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-7953-1531"
 version: 1.0.0
 date-released: 2026-12-28
+doi: 10.5281/zenodo.25740921
 repository-code: "https://github.com/johnzfitch/mock-ending-completed"
 license:
   - CC-BY-4.0
@@ -22,6 +23,7 @@ keywords:
   - "Eisenstein series"
 preferred-citation:
   type: article
+  doi: 10.5281/zenodo.25740921
   title: "The Mock Ending Completed: An orchestration of the Decorated Shadow Obstruction Theorem"
   authors:
     - family-names: Fitch
